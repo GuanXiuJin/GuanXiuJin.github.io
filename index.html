@@ -335,6 +335,9 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
 .rows.thumbs>li{grid-template-columns:minmax(90px,150px) minmax(0,1fr) minmax(0,230px);align-items:start}
 .rows.thumbs img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:6px}
 @media (max-width:760px){.rows.thumbs>li{grid-template-columns:minmax(0,1fr)}.rows.thumbs img{max-width:340px}}
+.reflist{display:grid;gap:10px;font-size:13.5px;line-height:1.5;color:var(--mute);max-width:none}
+.reflist li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px}
+.reflist span{color:var(--fg)}
 
 /* home: cover */
 .hero{position:relative;container-type:inline-size;max-width:1800px;margin-inline:auto;overflow:hidden}
@@ -1276,14 +1279,15 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
     <div class="r-head">
       <h1 class="p-title sans">Decentralize Personal Computing with Mixed Reality</h1>
       <p class="p-tag">A Framework for Spatial Autonomy and Digital Wellbeing</p>
-      <p>Mixed reality interfaces often copy the frictionless patterns of the smartphone, which puts user autonomy at risk in the attention economy. This research proposes a “Decentralized Personal Computing” framework: digital capabilities are anchored to physical contexts instead of the user’s immediate field of view, and “meaningful frictions” (tangible, spatial and postural) are reintroduced to interrupt impulsive use. A research-through-design study built an MR prototype of these patterns and explored it with four participants.</p>
+      <p>As personal computing transitions from the smartphone era to Spatial Computing, existing Mixed Reality (MR) interfaces often replicate frictionless paradigms that threaten user autonomy within the “Attention Economy”. This research proposes a “Decentralized Personal Computing” framework, advocating for situated interaction patterns that anchor digital capabilities to physical contexts rather than the user’s immediate field of view. By reintroducing “Meaningful Frictions”, including tangible, spatial, and postural modalities, the framework aims to mitigate impulsive digital consumption and restore volitional control.</p>
+      <p style="margin-top:.9em">Adopting a Research through Design (RtD) approach, this study developed an MR prototype embodying these decentralized patterns. An exploratory qualitative evaluation (N=4) was conducted, complemented by participants’ self-reported Task-Competence as an initial indication of whether the frictions support or hinder focused work.</p>
     </div>
     <figure class="r-fig"><img src="img/r-amr-hero.jpg" alt="Three mixed reality prototypes seen through the headset: a music player floating above a desk next to a physical tracker, a short-video window placed on a far wall, and a messaging panel at the edge of the workspace" width="2200" height="778" decoding="async" loading="lazy"><figcaption>Three UI prototypes demonstrating different types of frictions. Left: music player with tangible friction (motor cost). Middle: short videos placed far from the user. Right: messaging app outside of the user’s field of view.</figcaption></figure>
     <dl class="strip" style="--cols:1.2fr 1fr 1fr 2fr 1.3fr">
-      <div><dt>Type</dt><dd>Research report, research through design</dd></div>
+      <div><dt>Type</dt><dd>Research report, Research through Design</dd></div>
       <div><dt>Institution</dt><dd>Delft University of Technology, 2026</dd></div>
-      <div><dt>Supervisor</dt><dd>Dr. Gijs Huisman</dd></div>
-      <div><dt>Methods</dt><dd>MR experience prototype (HTC VIVE Focus Vision), concurrent think-aloud, METUX TENS-Task scale, semi-structured interviews</dd></div>
+      <div><dt>Instructor</dt><dd>Dr. Gijs Huisman</dd></div>
+      <div><dt>Methods</dt><dd>MR experience prototype (HTC VIVE Focus Vision), concurrent think-aloud, METUX TENS-Task competence subscale, semi-structured interviews</dd></div>
       <div><dt>Full text</dt><dd>Available on request: <a href="mailto:jin.austin@gmail.com">jin.austin@gmail.com</a></dd></div>
     </dl>
   </header>
@@ -1293,42 +1297,48 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
     <div class="row">
       <div class="block">
         <span class="kicker">Background</span>
-        <h2 class="h2">From a single screen to the space around us</h2>
-        <p>For two decades, information and interaction have been condensed into rectangular screens that demand focused, exclusive attention. Mixed reality and spatial computing offer a chance to “decentralize” personal computing by unbundling digital capabilities from one screen and embedding them in the physical environment.</p>
-        <p>The same technology can make attention problems worse. The dominant model of the digital ecosystem monetizes engagement, and MR is more immersive than a phone that can be put away: overlays can sit in the field of view at all times, and XR dark patterns such as “Forced Attention” and “Obstruction” have already been identified.</p>
+        <h2 class="h2">From a single screen to the environment one inhabits</h2>
+        <p>For the past two decades, information and interaction have been condensed into rectangular screens that demand focused, exclusive attention. The emergence of Mixed Reality and Spatial Computing offers an opportunity to “decentralize” personal computing by unbundling digital capabilities from a single screen and embedding them meaningfully throughout the physical environment [1].</p>
+        <p>This technological leap is not necessarily good for wellbeing. In the “Attention Economy”, predictive algorithms actively compete for user attention, creating “internal triggers” that bypass conscious control [2]. MR interfaces possess properties such as spatiality and multimodality that enable more aggressive forms of manipulation [3], and emerging XR dark patterns like “Forced Attention” and “Obstruction” have been identified [3]–[5].</p>
       </div>
       <figure><img src="img/r-amr-scene.jpg" alt="A rendered room at night with a clock, message count, scheduled task and now-playing information placed on the window, wall and desk" width="1700" height="890" decoding="async" loading="lazy"><figcaption>An example scene of information distributed within physical environment, created by author, 2021</figcaption></figure>
     </div>
 
     <div class="block">
-      <span class="kicker">Approach</span>
-      <h2 class="h2">Meaningful frictions as microboundaries</h2>
-      <p>Meaningful frictions are deliberate, carefully calibrated obstacles that interrupt automatic behavior and prompt slow, intentional processing. They act as “microboundaries”: a small obstacle before an interaction that leaves room for reflection. MR adds new kinds of friction that a phone cannot offer, such as motor cost and spatial barriers.</p>
-      <h3 class="minor">Research objectives</h3>
+      <span class="kicker">Meaningful frictions</span>
+      <h2 class="h2">Small obstacles as microboundaries</h2>
+      <p>This research advocates for the use of Meaningful Frictions: deliberate, carefully calibrated obstacles designed to interrupt automatic behaviors and elevate the user into “System 2” processing, which is slow, deliberate, and intentional [6]. These intentional frictions serve as “microboundaries” [7], a small obstacle prior to an interaction that forces a reflection period. The spatial computing era introduces new possibilities, such as motor cost and spatial barriers [3].</p>
+    </div>
+
+    <div class="block">
+      <span class="kicker">Research objectives</span>
+      <h2 class="h2">A first, exploratory step</h2>
+      <p>This research aims to propose and explore a “Decentralized Personal Computing” framework. Moving beyond the critique of dark patterns, it takes a first, exploratory step toward positive design alternatives that could restore volitional control.</p>
       <ul class="cards three-up">
-        <li class="card"><h4>Situated interaction patterns</h4><p>Design and prototype world-fixed or object-anchored interfaces that tie digital capabilities to physical contexts, in contrast to head-fixed interfaces that are always available.</p></li>
-        <li class="card"><h4>The role of interaction friction</h4><p>Explore how retrieval through tangible interaction or spatial movement, compared with gaze-based selection, introduces microboundaries that disrupt automatic behavior.</p></li>
-        <li class="card"><h4>Perceived autonomy and attention</h4><p>Examine whether unbundling digital functions from the direct field of view reduces impulsive use and supports the sense of volition described by Self-Determination Theory.</p></li>
+        <li class="card"><h4>RO1</h4><p>To develop a set of “Situated Interaction Patterns” for MR environments: “World-Fixed” or “Object-Anchored” (decentralized) interfaces that anchor digital capabilities to physical contexts and embody tangible, spatial and postural frictions, as an alternative to the dominant “Head-Fixed” (centralized) paradigms that prioritize constant availability.</p></li>
+        <li class="card"><h4>RO2</h4><p>To explore how participants experience and interpret tangible, spatial and postural frictions when accessing secondary applications during a focused task, including whether they perceive these frictions as “microboundaries” [6, 7] and how the frictions relate to their sense of control.</p></li>
+        <li class="card"><h4>RO3</h4><p>To examine participants’ perceived Task-Competence, their sense of being able to focus on the main task, in the decentralized environment, as an initial indication of whether the frictions support or hinder focused work [8].</p></li>
       </ul>
+      <p class="small mute" style="margin-top:22px">This exploratory study does not compare the decentralized interfaces against head-fixed or gaze-based alternatives, nor does it measure perceived autonomy or actual usage behavior.</p>
     </div>
 
     <div class="block">
       <span class="kicker">Prototype</span>
       <h2 class="h2">Three applications, three kinds of friction</h2>
-      <p>In a simulated MR workspace, participants worked on a primary cognitive task (drawing) while standard smartphone functions were unbundled and distributed across the room.</p>
+      <p>In a simulated MR workspace, participants performed a primary cognitive task (drawing). Standard smartphone functionalities were “unbundled” and distributed across the physical space using Experience Prototyping techniques.</p>
       <ul class="cards three-up frictions">
         <li><img src="img/r-amr-music.jpg" alt="A music player interface floating above a desk beside a small physical tracker" width="1300" height="881" decoding="async" loading="lazy">
           <h4>Music player</h4><em>Tangible friction</em>
-          <p>The music interface is anchored to a physical VIVE Tracker. Participants flip the tracker to open and control the application, and flip it back to put it away.</p></li>
+          <p>The music control interface is anchored to a physical VIVE Tracker. Participants physically flip the tracker to launch and manipulate the application.</p></li>
         <li><img src="img/r-amr-reels.jpg" alt="A short-video window placed on a wall across the room" width="900" height="1158" decoding="async" loading="lazy">
-          <h4>Short-form video</h4><em>High motor and spatial friction</em>
-          <p>The feed is anchored to a wall 2–3 meters from the seat. Reaching this content means standing up and walking, a spatial microboundary against impulsive use.</p></li>
+          <h4>Short-form video (Reels)</h4><em>High motor and spatial friction</em>
+          <p>The UI is anchored to a physical wall 2–3 meters away from the participant’s seat. Accessing it requires standing up to walk, intended as a spatial microboundary against impulsive use.</p></li>
         <li><img src="img/r-amr-msg.jpg" alt="A messaging panel at the right edge of the workspace, outside the central field of view" width="700" height="1250" decoding="async" loading="lazy">
-          <h4>Messaging</h4><em>Navigation friction and calm technology</em>
-          <p>Messages sit to the participant’s right, outside the immediate field of view. Notifications appear as a subtle peripheral glow, and reading them requires physically turning around.</p></li>
+          <h4>Messaging</h4><em>Navigation friction and Calm Technology</em>
+          <p>The interface is anchored at the participant’s right, outside the immediate field of view, with notifications as a subtle peripheral glow. Interacting with it requires physically turning around, intended to discourage seamless multitasking and prompt a conscious transition of attention.</p></li>
       </ul>
       <div class="row half" style="gap:16px">
-        <figure><img src="img/r-amr-far.jpg" alt="View of the room showing the short-video window on the far wall with a light cone from the trigger" width="1700" height="832" decoding="async" loading="lazy"><figcaption>The short video trigger placed far from the user’s workspace</figcaption></figure>
+        <figure><img src="img/r-amr-far.jpg" alt="View of the room showing the short-video window on the far wall with a light cone from the trigger" width="1700" height="832" decoding="async" loading="lazy"><figcaption>The short video trigger placed far from users’ workspace</figcaption></figure>
         <figure><img src="img/r-amr-glow.jpg" alt="View of the desk with the messaging panel glowing at the right edge" width="1700" height="816" decoding="async" loading="lazy"><figcaption>The messaging app with glow and sound notifications</figcaption></figure>
       </div>
     </div>
@@ -1336,32 +1346,32 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
     <div class="row">
       <div class="block">
         <span class="kicker">Evaluation</span>
-        <h2 class="h2">A qualitative, exploratory study</h2>
-        <p>The study used a single condition and an in-depth exploration with four participants (N = 4). To see whether the frictions protected the ability to focus, it measured the psychological need for competence from Self-Determination Theory.</p>
+        <h2 class="h2">A qualitative, explorative study</h2>
+        <p>The study employed a single-condition, in-depth exploration with four participants (N=4). It explored how participants experienced the deliberately introduced frictions, and measured their perceived “Competence” (ability to focus) as an initial indication of whether the frictions support or hinder a workflow.</p>
       </div>
       <ul class="list">
-        <li><h4>Concurrent think-aloud</h4><p>Participants verbalized thoughts, emotional responses and decisions as they met and navigated the spatial frictions.</p></li>
-        <li><h4>METUX-guided interviews</h4><p>After the session, participants completed the TENS-Task subscale on competence support and frustration. The ratings were then used as prompts for a semi-structured interview.</p></li>
+        <li><h4>Concurrent think-aloud</h4><p>During the MR experience, participants verbalized their thoughts, emotional responses, and decision-making processes as they encountered and navigated the spatial frictions.</p></li>
+        <li><h4>METUX-guided semi-structured interviews</h4><p>After the session, participants completed the TENS-Task subscale on Competence Support and Frustration. The Likert-scale responses were used as prompts for qualitative inquiry.</p></li>
       </ul>
     </div>
 
     <div class="block">
       <span class="kicker">Results</span>
-      <h2 class="h2">Focus on the main task was maintained</h2>
-      <p>Ratings for competence support were high and ratings for competence frustration were low, which suggests the designed frictions did not get in the way of the drawing task. With four participants these numbers are descriptive only.</p>
+      <h2 class="h2">Moderately high competence support, low frustration</h2>
+      <p>Participants’ ratings of competence support were moderately high and frustration ratings were low. These scores suggest that, for these participants, the frictions did not noticeably undermine perceived task competence. Whether the unbundling of digital interfaces actively protected attention and workflow cannot be determined without a comparison condition. Given the sample size (N=4), these values are descriptive only, and no statistical inference is drawn.</p>
       <div class="scrollx" tabindex="0" role="region" aria-label="METUX competence scale results">
         <table class="data">
-          <caption>Descriptive statistics of the METUX competence scale (N = 4; 1 = strongly disagree, 7 = strongly agree)</caption>
-          <thead><tr><th scope="col">This technology…</th><th scope="col">Mean</th><th scope="col">SD</th><th scope="col">Min</th><th scope="col">Max</th></tr></thead>
+          <caption>Descriptive statistics of the METUX competence scale (N=4; 1 = Strongly Disagree, 7 = Strongly Agree)</caption>
+          <thead><tr><th scope="col">Item</th><th scope="col">Mean</th><th scope="col">SD</th><th scope="col">Min</th><th scope="col">Max</th></tr></thead>
           <tbody>
             <tr class="group"><th colspan="5" scope="rowgroup">Competence support</th></tr>
-            <tr><th scope="row">helps me feel confident in my ability to focus on my main task</th><td>5.25</td><td>0.50</td><td>5</td><td>6</td></tr>
-            <tr><th scope="row">helps me focusing on my main task effectively</th><td>4.75</td><td>0.96</td><td>4</td><td>6</td></tr>
-            <tr><th scope="row">is useful for focusing on my main task</th><td>5.00</td><td>0.82</td><td>4</td><td>6</td></tr>
+            <tr><th scope="row">This technology helps me feel confident in my ability to focus on my main task (drawing)</th><td>5.25</td><td>0.50</td><td>5</td><td>6</td></tr>
+            <tr><th scope="row">This technology helps me focusing on my main task (drawing) effectively</th><td>4.75</td><td>0.96</td><td>4</td><td>6</td></tr>
+            <tr><th scope="row">This technology is useful for focusing on my main task (drawing)</th><td>5.00</td><td>0.82</td><td>4</td><td>6</td></tr>
             <tr class="group"><th colspan="5" scope="rowgroup">Competence frustration</th></tr>
-            <tr><th scope="row">gets in the way of my ability to focus on my main task</th><td>2.75</td><td>0.96</td><td>2</td><td>4</td></tr>
-            <tr><th scope="row">I struggle to use this technology to focus on my main task</th><td>2.00</td><td>0.82</td><td>1</td><td>3</td></tr>
-            <tr><th scope="row">makes me lose confidence in my ability to focus on my main task</th><td>1.25</td><td>0.50</td><td>1</td><td>2</td></tr>
+            <tr><th scope="row">This technology gets in the way of my ability to focus on my main task (drawing)</th><td>2.75</td><td>0.96</td><td>2</td><td>4</td></tr>
+            <tr><th scope="row">I struggle to use this technology to focus on my main task (drawing)</th><td>2.00</td><td>0.82</td><td>1</td><td>3</td></tr>
+            <tr><th scope="row">This technology makes me lose confidence in my ability to focus on my main task (drawing)</th><td>1.25</td><td>0.50</td><td>1</td><td>2</td></tr>
           </tbody>
         </table>
       </div>
@@ -1372,16 +1382,20 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
       <h2 class="h2">What participants said about friction</h2>
       <ul class="findings">
         <li>
-          <div><h3>Spatial friction as a microboundary against habitual distraction</h3><p>Participants recognized the value of physically separating distracting applications from the primary workspace, and noted that having to stand up also breaks long periods of sitting.</p></div>
+          <div><h3>Spatial friction as a perceived microboundary</h3><p>Participants recognized the value of physically separating distracting applications from their primary workspace to prevent habitual distraction. Participants also noted that spatial friction might benefit not only digital wellbeing but also physical wellbeing, since accessing entertainment requires breaking a sedentary posture.</p></div>
           <blockquote><p>“I would definitely put Instagram and Reels at the furthest corner in my room... I usually just put my phone next to my laptop, so I get easily distracted. Messages on the right side of the table was quite smart.”</p><cite>P4</cite></blockquote>
         </li>
         <li>
-          <div><h3>Tangible anchoring and less visual clutter</h3><p>For secondary tasks such as music, participants preferred minimal, peripheral interaction to a full screen-like overlay, and valued being able to physically put an interface away.</p></div>
-          <blockquote><p>“It acts as a 2nd screen, I think, but you can put it away whenever you want... I have control... So the space would be more clean.”</p><cite>P1</cite></blockquote>
+          <div><h3>Tangible anchoring and the reduction of visual clutter</h3><p>The music player suggested that participants preferred minimalistic, peripheral interactions over full, centralized UI overlays. A heavy, screen-like interface for secondary tasks can be visually overwhelming.</p></div>
+          <blockquote><p>“It acts as a 2nd screen, I think, but you can put it away whenever you want... I have control... So the space would be more clean.”</p><cite>P2</cite></blockquote>
         </li>
         <li>
-          <div><h3>From a floating screen to a single physical control</h3><p>One participant imagined a more extreme version of tangible friction, where the MR interface is reduced to one physical affordance instead of a floating 2D screen.</p></div>
+          <div><h3>Reducing the interface to a physical affordance</h3><p>P4 conceptualized an even more extreme version of tangible friction: a single physical affordance instead of a floating 2D screen. Tangible anchoring may be valuable for reducing the effort and visual load of interacting with secondary tools.</p></div>
           <blockquote><p>“I might want to put a simple key to press to favorite or play next... With just those keys, I think I can get less distracted.”</p><cite>P4</cite></blockquote>
+        </li>
+        <li>
+          <div><h3>Hardware constraints</h3><p>Participants reported minor discomforts such as headset weight, dizziness, and slight delays in video passthrough. They still reported being able to focus on their task, but these hardware frictions may have shaped their experience and ratings, and cannot be fully separated from the designed frictions.</p></div>
+          <blockquote><p>Likened the slightly delayed, off-color passthrough to looking “through some CCTV camera.”</p><cite>P2</cite></blockquote>
         </li>
       </ul>
     </div>
@@ -1389,20 +1403,25 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
     <div class="row">
       <div class="block">
         <span class="kicker">Limitations and future work</span>
-        <h2 class="h2">An early study with a small sample</h2>
-        <p>The study used convenience sampling of university students at TU Delft, and the sample was small (N = 4), which restricts how far the findings generalize.</p>
-        <p>Baseline self-regulation also differed. Two of the four participants already had a strong habit of maintaining focus, which limits how much effect the frictions could show. The other two represented the intended users: people who actively struggle with digital distraction.</p>
-        <p>Hardware added friction of its own: participants reported headset weight, dizziness and slightly delayed passthrough during the drawing task, which is separate from the frictions the study designed.</p>
-        <p>Future studies should recruit a larger and more diverse sample, screen for people who are more vulnerable to digital distraction, and re-evaluate the designed frictions as passthrough hardware improves.</p>
+        <h2 class="h2">An exploratory study with a small sample</h2>
+        <p>The study used convenience sampling of university students at TU Delft, and the sample size was small (N=4), which restricts the generalizability of the findings.</p>
+        <p>The study used a single condition. Without a head-fixed or gaze-based comparison, the findings cannot show whether the decentralized interfaces perform better than centralized ones. Perceived autonomy and actual usage behavior were not measured, so claims about reducing impulsive use remain untested.</p>
+        <p>Two of the four participants already had a strong ability to maintain focus, which limits the observable efficacy of the intervention; the other two represented the target group of people who actively struggle with digital distractions.</p>
+        <p>Future studies should recruit a larger, more diverse sample screened for vulnerability to digital distraction, and include a head-fixed or gaze-based comparison condition, behavioral measures of actual usage, and validated measures of perceived autonomy and sense of agency [9].</p>
       </div>
       <div class="block">
         <span class="kicker">Contribution</span>
         <ul class="list">
-          <li><h4>Theory</h4><p>Applies Self-Determination Theory and the METUX model to mixed reality, looking at how spatial layout relates to psychological needs.</p></li>
-          <li><h4>Design</h4><p>Proposes positive design patterns as an alternative to XR dark patterns, with guidelines for interfaces that respect user agency.</p></li>
-          <li><h4>Society</h4><p>Questions frictionless interaction as the default, so that the move to ubiquitous MR supports human intention instead of competing with it.</p></li>
+          <li><h4>Theory</h4><p>Takes an initial step in applying the METUX model [8] to the spatial domain, offering an early exploration of how spatial layout may relate to the psychological need for competence.</p></li>
+          <li><h4>Design</h4><p>Offers designers initial design implications for interfaces that respect user agency, pointing toward an alternative to attention-harvesting models.</p></li>
+          <li><h4>Society</h4><p>Challenges “frictionless” modalities and offers a vision where technology is woven into the environment to support, rather than hijack, human intention [2].</p></li>
         </ul>
       </div>
+    </div>
+
+    <div class="block">
+      <span class="kicker">References</span>
+      <ol class="reflist"><li><span>[1]</span><div>A. K. Dey, P. Ljungstrand, and A. Schmidt, “Distributed and disappearing user interfaces in ubiquitous computing,” in <i>CHI ’01 Extended Abstracts on Human Factors in Computing Systems</i>, New York, NY, USA: ACM, 2001, pp. 487–488, doi: 10.1145/634067.634346.</div></li><li><span>[2]</span><div>J. Bruineberg, “Adversarial inference: predictive minds in the attention economy,” <i>Neurosci. Conscious.</i>, vol. 2023, no. 1, p. niad019, Jan. 2023, doi: 10.1093/nc/niad019.</div></li><li><span>[3]</span><div>V. Krauß <i>et al.</i>, “What makes XR dark? Examining emerging dark patterns in augmented and virtual reality through expert co-design,” <i>ACM Trans. Comput.-Hum. Interact.</i>, vol. 31, no. 3, pp. 32:1–32:39, Aug. 2024, doi: 10.1145/3660340.</div></li><li><span>[4]</span><div>C. Eghtebas, G. Klinker, S. Boll, and M. Koelle, “Co-speculating on dark scenarios and unintended consequences of a ubiquitous(ly) augmented reality,” in <i>Proc. 2023 ACM Designing Interactive Systems Conf. (DIS ’23)</i>, New York, NY, USA: ACM, 2023, pp. 2392–2407, doi: 10.1145/3563657.3596073.</div></li><li><span>[5]</span><div>X. Wang, L.-H. Lee, C. Bermejo Fernandez, and P. Hui, “The dark side of augmented reality: Exploring manipulative designs in AR,” <i>Int. J. Hum.–Comput. Interact.</i>, vol. 40, no. 13, pp. 3449–3464, Jul. 2024, doi: 10.1080/10447318.2023.2188799.</div></li><li><span>[6]</span><div>D. Kahneman, <i>Thinking, Fast and Slow</i>. New York, NY, USA: Farrar, Straus and Giroux, 2011.</div></li><li><span>[7]</span><div>A. L. Cox, S. J. J. Gould, M. E. Cecchinato, I. Iacovides, and I. Renfree, “Design frictions for mindful interactions: The case for microboundaries,” in <i>Proc. 2016 CHI Conf. Extended Abstracts on Human Factors in Computing Systems (CHI EA ’16)</i>, New York, NY, USA: ACM, 2016, pp. 1389–1397, doi: 10.1145/2851581.2892410.</div></li><li><span>[8]</span><div>D. Peters, R. A. Calvo, and R. M. Ryan, “Designing for motivation, engagement and wellbeing in digital experience,” <i>Front. Psychol.</i>, vol. 9, May 2018, doi: 10.3389/fpsyg.2018.00797.</div></li><li><span>[9]</span><div>A. Tapal, E. Oren, R. Dar, and B. Eitam, “The Sense of Agency Scale: A measure of consciously perceived control over one’s mind, body, and the immediate environment,” <i>Front. Psychol.</i>, vol. 8, Sep. 2017, doi: 10.3389/fpsyg.2017.01552.</div></li></ol>
     </div>
 
   </div></div></section>
