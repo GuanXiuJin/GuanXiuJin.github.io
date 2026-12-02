@@ -340,8 +340,8 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
 .reflist span{color:var(--fg)}
 
 /* home: cover */
-.hero{position:relative;container-type:inline-size;max-width:1800px;margin-inline:auto;overflow:hidden}
-.hero svg{display:block;width:100%;height:auto}
+.hero{position:relative;container-type:inline-size;max-width:1800px;margin-inline:auto;overflow-x:clip;overflow-y:visible}
+.hero svg{display:block;width:100%;height:auto;overflow:visible}
 .hero .g{stroke:var(--stone)}.hero .b{stroke:var(--bronze)}.hero circle{fill:var(--bronze)}
 .hero path{fill:none;stroke-dasharray:1;animation:draw 1.1s cubic-bezier(.6,0,.2,1) both}
 .hero circle{transform-box:fill-box;transform-origin:center;animation:dot .45s cubic-bezier(.3,1.5,.5,1) both}
@@ -446,12 +446,12 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
 <main class="view" data-view="home" data-theme="light">
 
   <div class="hero">
-    <svg viewBox="0 0 1400 618" role="img" aria-label="Jin! drawn in thin grey and bronze lines">
-      <path class="g d1" pathLength="1" stroke-width="23" d="M318,-20V395A210,205 0 0 1 108,600A210,205 0 0 1 -20,557"/>
-      <path class="b d2" pathLength="1" stroke-width="21" d="M500,620V165"/>
-      <path class="g d3" pathLength="1" stroke-width="23" d="M678,620V165"/>
-      <path class="g d4" pathLength="1" stroke-width="23" d="M678,400A217.500,225 0 0 1 1113,400V620"/>
-      <path class="b d5" pathLength="1" stroke-width="23" d="M1316,-20V415"/>
+    <svg viewBox="0 0 1400 600" role="img" aria-label="Jin! drawn in thin grey and bronze lines">
+      <path class="g d1" pathLength="1" stroke-width="23" d="M318,0V395A210,205 0 0 1 108,600A210,205 0 0 1 -20,557"/>
+      <path class="b d2" pathLength="1" stroke-width="21" d="M500,600V165"/>
+      <path class="g d3" pathLength="1" stroke-width="23" d="M678,600V165"/>
+      <path class="g d4" pathLength="1" stroke-width="23" d="M678,400A217.500,225 0 0 1 1113,400V600"/>
+      <path class="b d5" pathLength="1" stroke-width="23" d="M1316,0V415"/>
       <circle class="d5" cx="500" cy="62" r="20"/>
       <circle class="d6" cx="1316" cy="540" r="23"/>
     </svg>
