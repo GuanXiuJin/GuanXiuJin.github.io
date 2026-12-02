@@ -339,6 +339,41 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
 .reflist li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px}
 .reflist span{color:var(--fg)}
 
+/* nav links, footer */
+.top-nav a,.top-nav button{text-decoration:none;white-space:nowrap}
+.top-nav a:hover,.top-nav a[aria-current="page"]{color:var(--h);text-decoration:underline;text-underline-offset:4px}
+.site-foot{display:flex;flex-wrap:wrap;gap:20px clamp(30px,6vw,96px);border-top:1px solid var(--line);padding-block:30px 60px;font-size:15px;line-height:1.55}
+.site-foot a{text-underline-offset:4px}
+/* CV page */
+.cvpage .intro{margin-bottom:clamp(20px,3vw,40px)}
+.cv-actions{display:grid;gap:22px;align-content:start}
+.btn{display:inline-block;justify-self:start;border:1px solid var(--bronze);border-radius:999px;padding:10px 22px;font-size:15px;text-decoration:none;color:#6d5b46}
+.btn:hover{background:var(--bronze);color:#fff}
+.cvpage .sub{font-size:clamp(22px,2.2vw,28px);font-weight:400;font-style:italic;font-family:var(--serif);color:var(--bronze);text-decoration:none;margin:clamp(48px,6vw,80px) 0 14px}
+.cvpage .rows h3 a{text-underline-offset:4px}
+.cvpage .cite{margin-top:0;font-size:16px}
+.skills{border-top:1px solid var(--line)}
+.skills>div{display:grid;grid-template-columns:minmax(120px,230px) minmax(0,1fr);gap:8px clamp(18px,4vw,60px);padding:14px 0;border-bottom:1px solid var(--rule)}
+.skills dt{color:var(--h)}
+@media (max-width:560px){.skills>div{grid-template-columns:minmax(0,1fr)}}
+/* About page */
+.ab-hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(30px,6vw,96px);align-items:end;padding-block:clamp(48px,7vw,110px) clamp(40px,5vw,80px)}
+.ab-tag{font-size:clamp(24px,2.7vw,36px);line-height:1.25;color:var(--h);margin-bottom:18px;max-width:22em;text-wrap:balance}
+.ab-intro>p:last-child{max-width:40rem}
+.ab-portrait img{width:100%;border-radius:6px}
+@media (max-width:860px){.ab-hero{grid-template-columns:minmax(0,1fr)}.ab-portrait{max-width:420px}}
+.story{padding-block:clamp(56px,8vw,120px);border-top:1px solid var(--rule)}
+.story-text{max-width:46rem;margin-bottom:clamp(30px,4vw,52px)}
+.story-text h2{font:italic 500 clamp(32px,4vw,52px)/1.08 var(--serif);color:var(--bronze);margin-bottom:20px}
+.story-text p+p{margin-top:.9em}
+.gal{display:flex;gap:10px}
+.gal+.gal{margin-top:10px}
+.gal figure{flex:var(--r) 1 0;aspect-ratio:var(--r);overflow:hidden;border-radius:4px;background:#e9e6e2}
+.gal img{width:100%;height:100%;object-fit:cover;border-radius:0}
+.gal:has(figure:only-child) figure{flex:none;width:min(100%,760px)}
+@media (max-width:640px){.gal{flex-wrap:wrap}.gal figure{flex:1 1 calc(50% - 5px);aspect-ratio:4/5}.gal figure:first-child:nth-last-child(odd){flex-basis:100%;aspect-ratio:3/2}}
+.rows.thumbs>li>span{display:block}
+
 /* home: cover */
 .hero{position:relative;container-type:inline-size;max-width:1800px;margin-inline:auto;overflow-x:clip;overflow-y:visible}
 .hero svg{display:block;width:100%;height:auto;overflow:visible}
@@ -434,8 +469,8 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
     <nav class="top-nav" id="homeNav" aria-label="Sections">
       <button type="button" data-goto="research">Research</button>
       <button type="button" data-goto="work">Work</button>
-      <button type="button" data-goto="cv">CV</button>
-      <button type="button" data-goto="contact">Contact</button>
+      <a href="#cv" data-nav="cv">CV</a>
+      <a href="#about" data-nav="about">About me</a>
     </nav>
     <span class="top-mid" id="topMid" hidden></span>
     <span class="top-count" id="topCount"></span>
@@ -457,29 +492,31 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
     </svg>
     <p class="hero-side" aria-hidden="true">PORTFOLIO | 2026</p>
     <h1 class="hero-name"><span>AUSTIN JIN</span><i lang="zh-Hant">金瓘修</i></h1>
-    <p class="hero-lede">Design researcher in human–computer interaction, working on attention, autonomy and behaviour change.</p>
+    <p class="hero-lede">Design researcher studying why people do not act on what they intend to do.</p>
   </div>
 
   <section class="sec wrap">
     <div class="intro">
       <div>
-        <p class="lead">I study how interactive technology can give people control of their attention back. Most digital products are built to hold attention. I am interested in the opposite design problem: interactions that help people act on what they intend to do.</p>
-        <p>This question has followed me through three degrees. In my bachelor’s project, Bring Back The Lights, I used behavioural science to design tangible devices that help people put their phones down. In my first master’s, at NTUST, I built and studied MuseExplorer, a system that uses large language models to help novice designers frame problems; the work received the Best Paper Award at TAICHI 2025.</p>
-        <p>Now, in the MSc Design for Interaction at TU Delft, I am exploring how friction and spatial interaction, from smartphones to mixed reality, can support attention and autonomy in everyday life. I am looking for a PhD position where I can keep combining behavioural theory, research through design and studies in the field.</p>
+        <p class="lead">I study why people do not act on what they intend to do, combining behavioral theory, controlled user studies and field research.</p>
+        <p>This question runs through my projects. In Bring Back The Lights, I traced problematic smartphone use to an intention–action gap and designed tangible interventions around it. In MuseExplorer, my master’s thesis at NTUST, I studied how a visual AI system can help novice designers explore a problem before jumping to solutions; the work received the Best Paper Award at TAICHI 2025. At TU Delft, I explore how tangible, spatial and postural friction in mixed reality can interrupt impulsive use.</p>
+        <p>Over three years of building software products with product managers and developers have also given me first-hand insight into how teams adopt and reuse tools. I am seeking a PhD position that studies human and organizational behavior around technology.</p>
         <ul class="interests" aria-label="Research interests">
+          <li>Intention–action gaps and behavior change</li>
+          <li>Human and organizational behavior around technology</li>
+          <li>Technology adoption and reuse in teams</li>
           <li>Attention and digital wellbeing</li>
-          <li>Behaviour change and intervention design</li>
-          <li>Tangible and spatial interaction</li>
-          <li>Mixed reality</li>
           <li>Human–AI collaboration in design</li>
+          <li>Mixed reality</li>
         </ul>
       </div>
       <dl class="meta">
         <dt>Now</dt><dd>MSc Design for Interaction, Delft University of Technology (2025 to 2027, expected)</dd>
-        <dt>Before</dt><dd>Master in Information Design and Bachelor in Design, National Taiwan University of Science and Technology</dd>
-        <dt>Seeking</dt><dd>A PhD position in human–computer interaction or interaction design</dd>
+        <dt>Before</dt><dd>Master of Design in Information Design and Bachelor’s Degree in Design, National Taiwan University of Science and Technology</dd>
+        <dt>Seeking</dt><dd>A PhD position that studies human and organizational behavior around technology</dd>
         <dt>Based in</dt><dd>Delft, the Netherlands</dd>
         <dt>Contact</dt><dd><a href="mailto:jin.austin@gmail.com">jin.austin@gmail.com</a></dd>
+        <dt>CV</dt><dd><a href="#cv">View CV</a> or <a href="cv/CV_Guan-Xiu_Austin_Jin.pdf" download>download PDF</a></dd>
       </dl>
     </div>
   </section>
@@ -488,39 +525,38 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
     <h2 class="display">Research</h2>
     <ol class="rows thumbs">
       <li>
-        <div class="when">2025 to 2026<small>TU Delft</small></div>
+        <div class="when">Mar to May 2026<small>TU Delft</small></div>
         <div>
-          <h3><a href="#decentralized-mr">Decentralize Personal Computing with Mixed Reality</a><span>Research through design, MSc Design for Interaction</span></h3>
-          <p>A framework and MR prototype that anchor apps to physical places and add tangible, spatial and postural friction, explored with four participants through think-aloud and the METUX competence scale.</p>
+          <h3><a href="#decentralized-mr">Decentralize Personal Computing with Mixed Reality</a><span>Research through design, individual project, supervised by Dr. Gijs Huisman</span></h3>
+          <p>A framework, grounded in Self-Determination Theory, that anchors apps to physical places and uses tangible, spatial and postural friction to interrupt impulsive use, explored with a mixed reality prototype in an exploratory study (N = 4).</p>
         </div>
         <a href="#decentralized-mr" tabindex="-1" aria-hidden="true"><img src="img/home-amr.jpg" alt="" width="900" height="600" decoding="async"></a>
       </li>
       <li>
-        <div class="when">2023 to 2025<small>NTUST</small></div>
+        <div class="when">Jun 2023 to Jul 2025<small>NTUST</small></div>
         <div>
-          <h3><a href="#muse-explorer">MuseExplorer: An AI-Powered System to Scaffold Problem Framing for Novice Designers</a><span>Master’s thesis. Best Paper Award, TAICHI 2025</span></h3>
-          <p>A structured, visual AI system that guides novices through problem exploration and synthesis, compared with a conversational LLM interface in a within-subjects study with 18 novice designers.</p>
+          <h3><a href="#muse-explorer">MuseExplorer: An AI-Powered System to Scaffold Problem Framing for Novice Designers</a><span>Master’s thesis, supervised by Dr. Neng-Hao Yu. Best Paper Award, TAICHI 2025</span></h3>
+          <p>A visual AI system that helps novice designers explore the problem space before jumping to solutions, compared with a chat-based LLM in a counterbalanced within-subjects study (N = 18).</p>
         </div>
         <a href="#muse-explorer" tabindex="-1" aria-hidden="true"><img src="img/home-muse.jpg" alt="" width="900" height="600" decoding="async"></a>
       </li>
       <li>
-        <div class="when">2022 to 2023<small>NTUST</small></div>
+        <div class="when">Jul 2022 to Apr 2023<small>NTUST</small></div>
         <div>
-          <h3><a href="#bring-back-the-lights">Bring Back The Lights</a><span>Bachelor’s final project, behavioural intervention design</span></h3>
-          <p>A digital wellbeing study and design informed by behavioural science: 14 observations, a 48-response screener survey, 9 interviews and three rounds of working prototypes, shown to 8,000+ exhibition visitors with a 70+ NPS.</p>
+          <h3><a href="#bring-back-the-lights">Bring Back The Lights: Behavioral Intervention Design</a><span>Bachelor’s final project, team of two with Janet Chen</span></h3>
+          <p>Uncovered an intention–action gap behind problematic smartphone use (14 observations, 48-response survey, 9 interviews) and turned it into tangible interventions, shown to 8,000+ exhibition visitors.</p>
         </div>
         <a href="#bring-back-the-lights" tabindex="-1" aria-hidden="true"><img src="img/home-bbtl.jpg" alt="" width="1100" height="601" decoding="async"></a>
       </li>
+      <li>
+        <div class="when">Sep 2021 to Jan 2022<small>CTBC Bank</small></div>
+        <div>
+          <h3>Supporting Adoption of a New HR System at CTBC Bank<span>Service design project with an industry client, team lead of four</span></h3>
+          <p>A 14-week project on how employees in Taiwan and overseas branches could adopt a new global HR system. Twelve staff interviews across six teams showed that adoption depended less on the system than on reward rules, ownership of training and control of shared tutorial content.</p>
+        </div>
+        <span aria-hidden="true"></span>
+      </li>
     </ol>
-
-    <h3 class="sub">Awards and honours</h3>
-    <ul class="honors">
-      <li><time>2025</time><span>Best Paper Award, TAICHI 2025</span></li>
-      <li><time>2024</time><span>4th place among 30 projects, SPOSAD scholarship competition (MOE Scholarship Program for Overseas Study in Arts and Design)</span></li>
-      <li><time>2023</time><span>Honorary member, The Phi Tau Phi Scholastic Honor Society, awarded to the top 1% of graduating students</span></li>
-      <li><time>2023</time><span>Best Project of the Year, NTUST Department of Design</span></li>
-      <li><time>2023</time><span>iF Student Design Awards, shortlist of 300</span></li>
-    </ul>
   </section>
 
   <section class="sec wrap" id="work" style="padding-top:0">
@@ -562,51 +598,16 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
         <div><h3>User research</h3><p>Behavior science, data analysis, survey, interview, qualitative analysis, usability testing</p></div>
         <div><h3>Design</h3><p>Intervention design strategies, ideation, wireframe, storyboard, prototyping, UI design system, interactive device prototyping</p></div>
         <div><h3>Tools</h3><p>Arduino IDE, Figma, ProtoPie, Blender, Spark AR, DaVinci Resolve, Pixelmator Pro, Illustrator, Lightroom, Photoshop, Notion, Heptabase</p></div>
-        <div><h3>Languages</h3><p>English, CEFR C1 (IELTS 8.0, Nov 2024; TOEIC 955, Aug 2022). Taiwanese Mandarin, native.</p></div>
+        <div><h3>Languages</h3><p>English, CEFR C1 (IELTS 8.0, Nov 2024; TOEIC 955, Aug 2022). Mandarin Chinese, native.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="sec wrap" id="cv">
-    <h2 class="display">Curriculum vitae</h2>
-
-    <h3 class="sub" style="margin-top:0">Education</h3>
-    <ol class="rows">
-      <li><div class="when">2025 to 2027<small>expected</small></div><div><h3>Master in Design for Interaction<span>Delft University of Technology, Delft, Netherlands</span></h3></div></li>
-      <li><div class="when">2023 to 2025</div><div><h3>Master in Information Design<span>National Taiwan University of Science and Technology, Taipei, Taiwan</span></h3>
-        <p>Master’s thesis: MuseExplorer, an AI-powered system to scaffold problem framing for novice designers. Best Paper Award, TAICHI 2025.</p></div></li>
-      <li><div class="when">2019 to 2023</div><div><h3>Bachelor’s Degree in Design<span>National Taiwan University of Science and Technology, Taipei, Taiwan</span></h3>
-        <p>Honorary member of The Phi Tau Phi Scholastic Honor Society. Final project Bring Back The Lights received Best Project of the Year (2023) in the Department of Design.</p></div></li>
-    </ol>
-
-    <h3 class="sub">Teaching</h3>
-    <ol class="rows">
-      <li><div class="when">2023 to 2025</div><div><h3>Teaching Assistant, Interaction Design<span>National Taiwan University of Science and Technology</span></h3>
-        <ul><li>Delivered lectures on user interface design principles, best practices for effective product design, and advanced prototyping in Figma and ProtoPie.</li><li>Guided students through user research methodologies and design processes to ensure informed, user-centered solutions.</li></ul></div></li>
-      <li><div class="when">Aug to Dec 2021</div><div><h3>Design Education Facilitator<span>NTUST University Social Responsibility Program, Project Let’s Go, Taitung, Taiwan</span></h3>
-        <ul><li>Taught design thinking and interaction design principles to junior high school students in Chishang, Taitung County.</li><li>Developed age-appropriate curriculum, introducing the design process, computer graphics, and AR interactive filters.</li><li>Planned and facilitated workshops, guiding students from initial concept to design implementation.</li></ul></div></li>
-    </ol>
-
-    <h3 class="sub">Experience</h3>
-    <ol class="rows">
-      <li><div class="when">Feb 2023 to now</div><div><h3>User Interface Designer<span>Self-employed, remote</span></h3>
-        <ul><li>Launched more than 10 digital products including health screening travel service, social meetup app, ESG and BERS reporting platform, and more than 3 company websites.</li><li>Creating cohesive design systems and style guides that streamline development and enhance brand consistency.</li><li>Collaborating closely with clients and developers to refine solutions, iterate efficiently, and deliver high-quality final assets for development.</li></ul></div></li>
-      <li><div class="when">Jun to Nov 2023</div><div><h3>UX/UI Design Intern<span>Advantech, Taoyuan, Taiwan</span></h3>
-        <ul><li>Conducted user research, competitor analysis, and usability testing to identify key requirements for a Cold Chain Management SaaS platform aimed at ensuring medications remain stable and effective during storage.</li><li>Designed and iterated hi-fi prototypes, including a real-time monitoring dashboard and a warning system, enabling quick anomaly response and step-by-step resolution of equipment malfunctions.</li><li>Collaborated with a cross-functional team of product managers and developers to align research insights with design decisions, and presented high-fidelity prototypes to global executives.</li></ul></div></li>
-      <li><div class="when">Mar to Jun 2022</div><div><h3>User Interface Design Intern<span>Fontech, Taipei, Taiwan</span></h3>
-        <ul><li>Designed and refined websites of various scales, ranging from updating corporate sites to improve click-through rate, to building platforms for creators in Taiwan to share their works.</li><li>Conducted customer interviews and collaborated with project managers and engineers to translate requirements into sitemaps, flow charts, and high-fidelity UI designs.</li></ul></div></li>
-      <li><div class="when">Jun to Oct 2024<small>volunteer</small></div><div><h3>Project Manager for Interactive Installation<span>Exhibition of Mudackadck&amp;Co, USR I-Village Mobility for Change, Taitung, Taiwan</span></h3>
-        <ul><li>Proposed the interactive installation concept for an indigenous cultural exhibition, with short film script planning and technical feasibility testing.</li><li>Collaborated closely with the exhibition team to curate exhibition content and ensure cultural accuracy.</li><li>Led a three-person design team on visits to Taitung, collecting video footage and creating AR-enabled display cabinets and immersive spatial video experiences.</li></ul></div></li>
-    </ol>
-  </section>
-
-  <section class="wrap thanks" id="contact">
-    <h2>Thank You</h2>
-    <p>I am happy to talk about PhD positions, research collaborations, or any of the projects here.</p>
-    <p><a class="mail" href="mailto:jin.austin@gmail.com">jin.austin@gmail.com</a></p>
-    <p class="mute small">Guan-Xiu (Austin) Jin, Delft, the Netherlands</p>
-  </section>
-  <div class="wrap foot">Portfolio 2026</div>
+  <footer class="wrap site-foot">
+    <p><b>Guan-Xiu (Austin) Jin</b><br>Delft, the Netherlands</p>
+    <p><a href="mailto:jin.austin@gmail.com">jin.austin@gmail.com</a><br><a href="#cv">Curriculum vitae</a> <span class="mute">or</span> <a href="cv/CV_Guan-Xiu_Austin_Jin.pdf" download>download PDF</a></p>
+    <p><a href="#about">About me</a></p>
+  </footer>
 </main>
 
 <!-- ====================== BRING BACK THE LIGHTS ====================== -->
@@ -1457,7 +1458,7 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
     </div>
     <figure class="r-fig"><button type="button" class="zoom"><img src="img/r-muse-overview.jpg" alt="Three steps of MuseExplorer side by side: describing a design challenge, exploring aspects on a card-based map, and framing problem statements" width="2400" height="825" decoding="async" loading="lazy"></button><figcaption>Overview of MuseExplorer. Users describe the problem background, explore the problem space through AI-scaffolded key elements, and frame hierarchical problem statements.</figcaption></figure>
     <dl class="strip" style="--cols:1.3fr 1fr 1.2fr 1.6fr 1.5fr">
-      <div><dt>Type</dt><dd>Master’s thesis, Department of Design, National Taiwan University of Science and Technology</dd></div>
+      <div><dt>Type</dt><dd>Master’s thesis, Department of Design, National Taiwan University of Science and Technology. Supervisor: Dr. Neng-Hao Yu</dd></div>
       <div><dt>Year</dt><dd>Defended July 2025</dd></div>
       <div><dt>Recognition</dt><dd>Best Paper Award, TAICHI 2025</dd></div>
       <div><dt>Built with</dt><dd>Next.js, React, Firebase Genkit, Gemini 2.5 Flash</dd></div>
@@ -1639,6 +1640,196 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
     <a href="#decentralized-mr">Previous research <b>Decentralize Personal Computing with Mixed Reality</b></a>
     <a href="#home">Back to home</a>
   </div></footer>
+</article>
+
+<!-- ============================== CV ============================== -->
+<article class="view" data-view="cv" data-theme="light" data-title="Curriculum vitae" hidden>
+  <section class="sec wrap cvpage">
+    <h1 class="display">Curriculum vitae</h1>
+    <div class="intro">
+      <p class="lead" style="margin:0">I hold a Master of Design from NTUST and am completing an MSc in Design for Interaction at TU Delft. I study why people do not act on what they intend to do, combining behavioral theory, controlled user studies and field research. Over three years of building software products with product managers and developers have given me first-hand insight into how teams adopt and reuse tools. I am seeking a PhD position that studies human and organizational behavior around technology.</p>
+      <div class="cv-actions">
+        <a class="btn" href="cv/CV_Guan-Xiu_Austin_Jin.pdf" download>Download CV (PDF)</a>
+        <dl class="meta">
+          <dt>Email</dt><dd><a href="mailto:jin.austin@gmail.com">jin.austin@gmail.com</a></dd>
+          <dt>Based in</dt><dd>Delft, the Netherlands</dd>
+        </dl>
+      </div>
+    </div>
+
+    <h2 class="sub">Education</h2>
+    <ol class="rows">
+      <li><div class="when">2025 to 2027<small>expected</small></div><div><h3>MSc Design for Interaction<span>Delft University of Technology, Delft, Netherlands</span></h3>
+        <p>Funded by the Scholarship Program for Overseas Study in Arts &amp; Design (SPOSAD), Taiwan (Year 1), and the Government Scholarship to Study Abroad, Ministry of Education, Taiwan (Year 2).</p></div></li>
+      <li><div class="when">Sep 2023 to Jul 2025</div><div><h3>Master of Design in Information Design<span>National Taiwan University of Science and Technology (NTUST), Taipei, Taiwan</span></h3>
+        <p>Master’s thesis: <a href="#muse-explorer">MuseExplorer: An AI-Powered System to Scaffold Problem Framing for Novice Designers</a> (supervisor: Dr. Neng-Hao Yu). Best Paper Award, TAICHI 2025.</p></div></li>
+      <li><div class="when">Sep 2019 to Aug 2023</div><div><h3>Bachelor’s Degree in Design<span>National Taiwan University of Science and Technology (NTUST), Taipei, Taiwan</span></h3>
+        <p>Honorary member, The Phi Tau Phi Scholastic Honor Society (top 1% of graduating students).</p></div></li>
+    </ol>
+
+    <h2 class="sub">Research experience</h2>
+    <ol class="rows">
+      <li><div class="when">Mar to May 2026<small>Delft, Netherlands</small></div><div><h3><a href="#decentralized-mr">Decentralize Personal Computing with Mixed Reality</a><span>Delft University of Technology, research through design. Individual project, supervisor: Dr. Gijs Huisman</span></h3>
+        <ul><li>Developed a framework, grounded in Self-Determination Theory, that anchors apps to physical places and uses tangible, spatial and postural friction to interrupt impulsive use.</li>
+        <li>Built a mixed reality prototype (HTC VIVE Focus Vision) and observed in an exploratory study (N = 4) that participants kept their focus on the main task, with moderately high ratings for competence support and low ratings for frustration (think-aloud, METUX scale, semi-structured interviews).</li></ul></div></li>
+      <li><div class="when">Jun 2023 to Jul 2025<small>Taipei, Taiwan</small></div><div><h3><a href="#muse-explorer">MuseExplorer: AI Support for Problem Framing</a><span>NTUST, master’s thesis. Individual project, supervisor: Dr. Neng-Hao Yu</span></h3>
+        <ul><li>Created MuseExplorer, a visual AI system that helps novice designers explore the problem space before jumping to solutions (Next.js, React, Firebase Genkit, Gemini 2.5 Flash; built with AI coding assistants).</li>
+        <li>Grounded the design in the literature, an expert interview and classroom observation, then iterated it based on expert reviews with three UX experts.</li>
+        <li>Showed in a counterbalanced within-subjects study (N = 18) that participants rated MuseExplorer higher than a chat-based LLM on 6 of 10 items, 3 of which held after Holm–Bonferroni correction (Wilcoxon signed-rank tests in JASP; thematic analysis of interviews).</li>
+        <li>Won the Best Paper Award at TAICHI 2025, the annual conference of Taiwan’s national HCI association.</li></ul></div></li>
+      <li><div class="when">Jul 2022 to Apr 2023<small>Taipei, Taiwan</small></div><div><h3><a href="#bring-back-the-lights">Bring Back The Lights: Behavioral Intervention Design</a><span>NTUST, bachelor’s final project. Team of two, with Janet Chen. My role: led behavioral research, visual design and Arduino prototyping</span></h3>
+        <ul><li>Uncovered an intention–action gap behind problematic smartphone use: 62% of observed participants knew their use was a problem but had not changed it (14 observations, 48-response survey, 9 interviews, 150+ coded excerpts).</li>
+        <li>Turned behavioral analysis (CREATE Action Funnel) into interventions that remove cues, add friction and reward focus, tested over three prototype rounds, from NFC cards with a companion app and guidebooks to interactive Arduino devices.</li>
+        <li>Showcased at a design exhibition with 8,000+ visitors, where the concept received an NPS above 70; two companies discussed producing one of the devices.</li>
+        <li>Won Best Project of the Year 2023 (NTUST Department of Design) and was shortlisted for the iF Student Design Award 2023 (top 300).</li></ul></div></li>
+      <li><div class="when">Sep 2021 to Jan 2022<small>Taipei, Taiwan</small></div><div><h3>Supporting Adoption of a New HR System at CTBC Bank<span>CTBC Bank, service design project with an industry client. Team lead, team of four. My role: design decisions, planning, user research and ideation, pop-up exhibition and client presentation</span></h3>
+        <ul><li>Led a 14-week project on how CTBC Bank could help employees in Taiwan and overseas branches adopt a new global HR system.</li>
+        <li>Interviewed a sales specialist in Taiwan and a senior HR manager in the Philippines, as part of 12 staff interviews across six teams; ran a co-creation session with employees and tested the concept in a pop-up exhibition for staff.</li>
+        <li>Revealed that adoption depended less on the system than on reward rules, ownership of training and control of shared tutorial content; redesigned the concept within four days of staff feedback.</li></ul></div></li>
+    </ol>
+
+    <h2 class="sub">Thesis and presentations</h2>
+    <ol class="rows">
+      <li><div class="when">2026</div><div><p class="cite">G.-X. Jin, “MuseExplorer: An AI-powered system to scaffold problem framing for novice designers,” M.Des. thesis, Dept. Des., Nat. Taiwan Univ. Sci. Technol., Taipei, Taiwan, 2026.</p></div></li>
+      <li><div class="when">2025</div><div><p class="cite">G.-X. Jin, “MuseExplorer: An AI-powered system to scaffold problem framing for novice designers,” presented at the 11th Annu. Conf. Taiwan Assoc. Comput.-Human Interact. (TAICHI 2025), Hsinchu, Taiwan, Aug. 2–3, 2025. Non-archival. Best Paper Award.</p></div></li>
+    </ol>
+
+    <h2 class="sub">Honors and awards</h2>
+    <ul class="honors">
+      <li><time>2026</time><span>Government Scholarship to Study Abroad, Ministry of Education, Taiwan</span></li>
+      <li><time>2025</time><span>Best Paper Award, TAICHI 2025</span></li>
+      <li><time>2025</time><span>Scholarship Program for Overseas Study in Arts &amp; Design (SPOSAD), Ministry of Education, Taiwan; 4th of 30 projects in the selection competition (2024)</span></li>
+      <li><time>2023</time><span>Honorary member, The Phi Tau Phi Scholastic Honor Society (top 1% of graduating students)</span></li>
+      <li><time>2023</time><span>Best Project of the Year, NTUST Department of Design</span></li>
+      <li><time>2023</time><span>iF Student Design Award, shortlist of 300</span></li>
+    </ul>
+
+    <h2 class="sub">Industry experience</h2>
+    <ol class="rows">
+      <li><div class="when">Feb 2023 to now<small>Remote</small></div><div><h3>User Interface Designer<span>Self-employed</span></h3>
+        <ul><li>Launched 10+ digital products with clients and developers, including a health screening travel service, a social meetup app, an ESG and BERS reporting platform and several company websites.</li>
+        <li>Built cross-platform design systems that let clients reuse components across products, promoting repeatedly requested modules into a shared library and deciding which local variants to merge.</li></ul></div></li>
+      <li><div class="when">Jun to Nov 2023<small>Taoyuan, Taiwan</small></div><div><h3>UX/UI Design Intern<span>Advantech</span></h3>
+        <ul><li>Led user research in a three-person team for a <a href="#cold-chain">cold-chain SaaS platform</a> for hospitals and clinics; tested the product manager’s hypotheses through 6 stakeholder interviews (pharmacists, maintenance staff) and mapped the anomaly-handling journey across three roles.</li>
+        <li>Proposed and designed anomaly alerts and step-by-step handling guides so staff could respond quickly to storage failures; delivered 60+ pages of handoff within the existing design system.</li>
+        <li>Presented the design to global executives, including the vice president of the Service IoT division; the concept was then validated with customers by the Europe and Japan branches and scheduled for development.</li></ul></div></li>
+      <li><div class="when">Mar to Jun 2022<small>Taipei, Taiwan</small></div><div><h3>User Interface Design Intern<span>Fontech</span></h3>
+        <ul><li>Conducted customer interviews and translated requirements into sitemaps, flows and interface designs for corporate websites and a creator platform.</li></ul></div></li>
+    </ol>
+
+    <h2 class="sub">Teaching and outreach</h2>
+    <ol class="rows">
+      <li><div class="when">Oct 2026<small>Taipei, Taiwan</small></div><div><h3>Product Design group representative<span>Ministry of Education SPOSAD results exhibition and press conference, Huashan 1914 Creative Park</span></h3><p>Presented my mixed reality research, which was featured in national news coverage.</p></div></li>
+      <li><div class="when">Oct 2026<small>Miaoli, Taiwan</small></div><div><h3>Guest speaker<span>National United University</span></h3><p>Spoke on finding and building one’s own strengths through self-directed learning, drawing on design, cross-disciplinary work and studying abroad.</p></div></li>
+      <li><div class="when">Sep to Dec 2024<small>Taipei, Taiwan</small></div><div><h3>Teaching Assistant, Interaction Design<span>NTUST</span></h3><p>Guided students through user research methods; lectured on interface design principles and prototyping.</p></div></li>
+      <li><div class="when">Jun to Oct 2024<small>Taitung, Taiwan</small></div><div><h3>Project Manager, interactive installation for an Indigenous cultural exhibition<span>USR I-Village Mobility for Change</span></h3><p>Led a three-person team creating AR display cabinets and spatial video.</p></div></li>
+      <li><div class="when">2023</div><div><h3>Media coverage of Bring Back The Lights<span>Da Ai TV, PC Home News, Yahoo News and CNA</span></h3></div></li>
+      <li><div class="when">Aug to Dec 2021<small>Taitung, Taiwan</small></div><div><h3>Design Education Facilitator<span>NTUST University Social Responsibility Program</span></h3><p>Developed a curriculum and workshops on design thinking and AR filters for junior high school students.</p></div></li>
+    </ol>
+
+    <h2 class="sub">Leadership and community</h2>
+    <ol class="rows">
+      <li><div class="when">2025 to 2026<small>Delft, Netherlands</small></div><div><h3>Chief of Design<span>Delft Taiwanese Student Organisation</span></h3>
+        <ul><li>Co-organized 10 events with a seven-member board, including a career talk, Taiwan Culture Night and a Lunar New Year gathering for about 50 people.</li>
+        <li>Led design for Taiwan Culture Night (about 600 guests from many countries): booth signage, vendor menus, a venue map booklet, merchandise, promotional visuals and a cultural experience booth; on the day, assigned tasks to volunteers and resolved issues as they arose.</li>
+        <li>Helped run a career talk on studying and working in the Netherlands (4 speakers, about 40 participants): facilitated a breakout discussion of about 10 people, prepared the venue and documented the event.</li>
+        <li>Guided a delegation of Shi Duo Award teachers (Taiwan’s national award for outstanding educators) on visits to TU Delft and an international primary school; introduced parts of the campus and interpreted during the school visit.</li></ul></div></li>
+      <li><div class="when">2022 to 2023<small>Taipei, Taiwan</small></div><div><h3>Secretary, Graduation Exhibition Committee<span>NTUST Department of Design</span></h3>
+        <ul><li>Coordinated between the six-person core committee, faculty advisors and teams across a 100-person organization (exhibition design, operations, visual identity, publication, public relations), balancing their competing expectations.</li>
+        <li>Compiled meeting minutes and used them to set the direction of follow-up meetings.</li></ul></div></li>
+    </ol>
+
+    <h2 class="sub">Skills</h2>
+    <dl class="skills">
+      <div><dt>Research methods</dt><dd>Controlled user studies (within-subjects design), semi-structured interviews, observation, surveys, think-aloud, thematic analysis, research through design, behavioral diagnosis (CREATE Action Funnel, behavior journey mapping)</dd></div>
+      <div><dt>Analysis</dt><dd>JASP (non-parametric tests, multiple-comparison correction), qualitative coding</dd></div>
+      <div><dt>Prototyping and development</dt><dd>Arduino, mixed reality headsets (HTC VIVE Focus Vision, Meta Quest 3), AI-assisted development of web apps and Unity prototypes (Next.js, React, Firebase Genkit)</dd></div>
+      <div><dt>Behavior change design</dt><dd>Intervention design strategies (cue removal, friction, rewards, group dynamics), service design, rapid prototyping of physical and digital interventions</dd></div>
+      <div><dt>Design tools</dt><dd>Figma, ProtoPie, Blender, Illustrator</dd></div>
+      <div><dt>Languages</dt><dd>English, CEFR C1 (IELTS 8.0, Nov 2024; TOEIC 955, Aug 2022). Mandarin Chinese, native.</dd></div>
+    </dl>
+  </section>
+</article>
+
+<!-- ============================== ABOUT ============================== -->
+<article class="view" data-view="about" data-theme="light" data-title="About me" hidden>
+  <section class="wrap ab-hero">
+    <div class="ab-intro">
+      <h1 class="display">About me</h1>
+      <p class="ab-tag">I am curious about the small moments when people decide what to do next.</p>
+      <p>That curiosity drives my research on why people do not act on what they intend to do. It also shapes how I spend time outside of it: on the road, behind a camera, and with the community around me.</p>
+    </div>
+    <figure class="ab-portrait"><img src="img/a-portrait.jpg" alt="Portrait of Austin in a brown coat, looking to the side" width="1000" height="1500" decoding="async" loading="lazy"></figure>
+  </section>
+
+  <section class="wrap story">
+    <div class="story-text">
+      <h2>Travel is how I explore freedom.</h2>
+      <p>For me, travel, whether on my motorcycle or on my own, is a way to explore freedom and the environments I move through. Without a fixed routine, I become more aware of how a place shapes what I notice and what I choose to do.</p>
+      <p>That awareness carries into my research, where I keep asking how the spaces and tools around us shape our behavior.</p>
+    </div>
+    <div class="gal">
+      <figure style="--r:1.78"><img src="img/a-moto-ride.jpg" alt="Riding a motorcycle along a mountain road" width="1500" height="842" decoding="async" loading="lazy"></figure>
+      <figure style="--r:.75"><img src="img/a-pavilion.jpg" alt="A ridge trail under a deep blue sky" width="1125" height="1500" decoding="async" loading="lazy"></figure>
+    </div>
+    <div class="gal">
+      <figure style="--r:.75"><img src="img/a-moto-night.jpg" alt="A motorcycle under a street light at night, in black and white" width="1125" height="1500" decoding="async" loading="lazy"></figure>
+      <figure style="--r:1.5"><img src="img/a-road.jpg" alt="A winding mountain road beneath glowing clouds at dusk" width="1500" height="1000" decoding="async" loading="lazy"></figure>
+      <figure style="--r:.56"><img src="img/a-snow.jpg" alt="Austin in a knit hat in front of snowy trees" width="844" height="1500" decoding="async" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="wrap story">
+    <div class="story-text">
+      <h2>Photography is how I practice noticing.</h2>
+      <p>Photography is my way of observing and discovering the details and beauty in everyday life: the way light falls across a quay, a bird against moving clouds, a quiet waterside at dusk.</p>
+      <p>Looking closely before explaining is also what I value in research. Many of my projects started from observing what people actually do, and from being curious about why.</p>
+    </div>
+    <div class="gal">
+      <figure style="--r:.56"><img src="img/a-bird.jpg" alt="A bird gliding against grey and blue clouds" width="844" height="1500" decoding="async" loading="lazy"></figure>
+      <figure style="--r:.75"><img src="img/a-quay.jpg" alt="A low sun over a quay lined with old buildings and long shadows" width="1125" height="1500" decoding="async" loading="lazy"></figure>
+      <figure style="--r:.71"><img src="img/a-sail.jpg" alt="A sailing ship moored on a canal with a windmill in the distance" width="1064" height="1500" decoding="async" loading="lazy"></figure>
+    </div>
+    <div class="gal">
+      <figure style="--r:1.78"><img src="img/a-window.jpg" alt="Sunlight bursting through a dark window frame" width="1500" height="844" decoding="async" loading="lazy"></figure>
+      <figure style="--r:.67"><img src="img/a-lake.jpg" alt="A still lake reflecting the sky at dusk" width="1000" height="1500" decoding="async" loading="lazy"></figure>
+      <figure style="--r:.67"><img src="img/a-candle.jpg" alt="A product photo of a lit candle and cookies on a dark surface" width="853" height="1280" decoding="async" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="wrap story">
+    <div class="story-text">
+      <h2>I like building places where people meet.</h2>
+      <p>In Delft, I am Chief of Design for the Delft Taiwanese Student Organisation. With a seven-member board, I have co-organized ten events, from a Lunar New Year gathering for about 50 people to a career talk on studying and working in the Netherlands, where I facilitated a breakout discussion.</p>
+      <p>For Taiwan Culture Night, which welcomed about 600 guests from many countries, I led the design, from booth signage and a venue map booklet to merchandise, and on the day I assigned tasks to volunteers and resolved issues as they arose. I also guided a delegation of Shi Duo Award teachers on visits to TU Delft and an international primary school.</p>
+      <p>Before Delft, as secretary of the NTUST Department of Design graduation exhibition committee, I coordinated a 100-person organization and learned to balance the expectations of many teams.</p>
+    </div>
+    <div class="gal">
+      <figure style="--r:1.5"><img src="img/a-newyear.jpg" alt="A crowded, cheerful Lunar New Year gathering around a table" width="1500" height="1000" decoding="async" loading="lazy"></figure>
+      <figure style="--r:1.5"><img src="img/a-board.jpg" alt="The student organisation board in formal clothes in front of a historic building" width="1500" height="1000" decoding="async" loading="lazy"></figure>
+    </div>
+    <div class="gal">
+      <figure style="--r:1.5"><img src="img/a-career.jpg" alt="Participants and speakers of the career talk in a group photo" width="1500" height="1000" decoding="async" loading="lazy"></figure>
+      <figure style="--r:.56"><img src="img/a-teachers.jpg" alt="The teacher delegation under a Welcome at TU Delft banner" width="720" height="1280" decoding="async" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="wrap story">
+    <div class="story-text">
+      <h2>I enjoy sharing what I learn.</h2>
+      <p>In October 2026, I represented the Product Design group at the Ministry of Education SPOSAD results exhibition and press conference in Taipei, where I presented my mixed reality research. The same month, I spoke to students at National United University about finding and building one’s own strengths through self-directed learning.</p>
+    </div>
+    <div class="gal">
+      <figure style="--r:1.33"><img src="img/a-press.jpg" alt="Presenters seated on stage at the SPOSAD results press conference" width="1212" height="910" decoding="async" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="wrap thanks" id="contact">
+    <h2>Thank You</h2>
+    <p>I am happy to talk about PhD positions, research collaborations, or any of the projects here.</p>
+    <p><a class="mail" href="mailto:jin.austin@gmail.com">jin.austin@gmail.com</a></p>
+    <p class="mute small"><a href="#cv">Curriculum vitae</a></p>
+  </section>
 </article>
 
 <!-- ============================ HYDRO GLIDE ============================ -->
@@ -1844,7 +2035,9 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
     document.body.dataset.theme=v.dataset.theme||'light';
     if(v.dataset.accent){document.body.dataset.accent=v.dataset.accent}else{delete document.body.dataset.accent}
     var home=v===views[0];
-    nav.hidden=!home; mid.hidden=home;
+    var navView=['home','cv','about'].indexOf(v.dataset.view)>-1;
+    nav.hidden=!navView; mid.hidden=navView;
+    [].forEach.call(nav.querySelectorAll('[data-nav]'),function(l){if(l.dataset.nav===v.dataset.view){l.setAttribute('aria-current','page')}else{l.removeAttribute('aria-current')}});
     mid.textContent=v.dataset.title||''; count.textContent=v.dataset.count||'';
     document.title=home?'Austin Jin Portfolio':(v.dataset.title+' | Austin Jin Portfolio');
     if(pending){var t=document.getElementById(pending);pending=null;if(t){t.scrollIntoView();}}
