@@ -374,6 +374,10 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
 @media (max-width:640px){.gal{flex-wrap:wrap}.gal figure{flex:1 1 calc(50% - 5px);aspect-ratio:4/5}.gal figure:first-child:nth-last-child(odd){flex-basis:100%;aspect-ratio:3/2}}
 .rows.thumbs>li>span{display:block}
 
+.rows.thumbs .tile{display:grid;place-items:center;aspect-ratio:3/2;border:1px solid var(--rule);border-radius:6px;background:var(--card);font-family:var(--serif);font-style:italic;font-size:19px;color:var(--bronze)}
+.rows .note{margin-top:8px;font-size:14px;color:var(--mute)}
+@media (max-width:760px){.rows.thumbs .tile{display:none}}
+
 /* home: cover */
 .hero{position:relative;container-type:inline-size;max-width:1800px;margin-inline:auto;overflow-x:clip;overflow-y:visible}
 .hero svg{display:block;width:100%;height:auto;overflow:visible}
@@ -436,11 +440,15 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
 
 .approach{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(30px,6vw,96px);align-items:start}
 .approach .lead{font-size:clamp(21px,2.1vw,27px);line-height:1.36;color:var(--h)}
-.ratio{display:grid;grid-template-columns:7fr 3fr;gap:6px;margin:30px 0 26px}
-.ratio div{border-top:3px solid var(--sand);padding-top:10px;font-size:15px;line-height:1.35}
-.ratio div+div{border-color:var(--stone)}
-.ratio b{display:block;font-weight:300;font-size:30px;color:var(--sand)}
-.ratio div+div b{color:#d5d5d6}
+.flow{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:30px 0 26px}
+.phase>p{margin:0 0 8px;font-style:italic;font-size:14px;color:var(--sand)}
+.phase+.phase>p{color:#d5d5d6}
+.phase ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.phase li{border-top:3px solid var(--sand);padding-top:10px;font-size:15px;line-height:1.35}
+.phase+.phase li{border-color:var(--stone)}
+.phase li b{display:block;font-weight:300;font-size:clamp(22px,2.2vw,28px);color:var(--sand);margin-bottom:2px}
+.phase+.phase li b{color:#d5d5d6}
+@media (max-width:560px){.flow{grid-template-columns:1fr;gap:18px}}
 .methods{display:grid;gap:22px}
 .methods h3{font-style:italic;font-size:16px;color:var(--kick);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;margin-bottom:6px}
 .methods p{font-size:16px}
@@ -499,7 +507,7 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
     <div class="intro">
       <div>
         <p class="lead">Between what people intend and what they do, there is often a gap. I study it by combining behavioral theory, controlled user studies and field research.</p>
-        <p>This question runs through my projects. In Bring Back The Lights, I traced problematic smartphone use to an intention–action gap and designed tangible interventions around it. In MuseExplorer, my master’s thesis at NTUST, I studied how a visual AI system can help novice designers explore a problem before jumping to solutions; the work received the Best Paper Award at TAICHI 2025. At TU Delft, I explore how tangible, spatial and postural friction in mixed reality can interrupt impulsive use.</p>
+        <p>This question runs through my projects. In Bring Back The Lights, I traced problematic smartphone use to an intention–action gap and designed tangible interventions around it. In MuseExplorer, my master’s thesis at NTUST, I studied how a visual AI system can help novice designers explore a problem before jumping to solutions; the work received the Best Paper Award at TAICHI 2025. At TU Delft, I explore how tangible, spatial and postural friction in mixed reality can interrupt impulsive use, and I am now designing a field study that tests spatial friction on people’s own phones.</p>
         <p>Since 2023, I have also worked as a freelance interface designer, launching more than ten digital products with clients and developers. This work keeps me close to how digital products are built and used day to day.</p>
         <ul class="interests" aria-label="Research interests">
           <li>Intention–action gaps and behavior change</li>
@@ -511,8 +519,8 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
       </div>
       <dl class="meta">
         <dt>Now</dt><dd>MSc Design for Interaction, Delft University of Technology (2025 to 2027, expected)</dd>
-        <dt>Before</dt><dd>Master of Design in Information Design and Bachelor’s Degree in Design, National Taiwan University of Science and Technology</dd>
-        <dt>Seeking</dt><dd>A PhD position in human–computer interaction or design research</dd>
+        <dt>Before</dt><dd>Master of Design in Information Design and Bachelor of Design, National Taiwan University of Science and Technology</dd>
+        <dt>Seeking</dt><dd>A PhD position on human and organizational behavior around technology</dd>
         <dt>Based in</dt><dd>Delft, the Netherlands</dd>
         <dt>Contact</dt><dd><a href="mailto:jin.austin@gmail.com">jin.austin@gmail.com</a></dd>
         <dt>CV</dt><dd><a href="#cv">View CV</a> or <a href="cv/CV_Guan-Xiu_Austin_Jin.pdf" download>download PDF</a></dd>
@@ -524,20 +532,28 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
     <h2 class="display">Research</h2>
     <ol class="rows thumbs">
       <li>
-        <div class="when">Mar to May 2026<small>TU Delft</small></div>
-        <div>
-          <h3><a href="#decentralized-mr">Decentralize Personal Computing with Mixed Reality</a><span>Research through design, individual project, supervised by Dr. Gijs Huisman</span></h3>
-          <p>A framework, grounded in Self-Determination Theory, that anchors apps to physical places and uses tangible, spatial and postural friction to interrupt impulsive use, explored with a mixed reality prototype in an exploratory study (N = 4).</p>
-        </div>
-        <a href="#decentralized-mr" tabindex="-1" aria-hidden="true"><img src="img/home-amr.jpg" alt="" width="900" height="600" decoding="async"></a>
-      </li>
-      <li>
         <div class="when">Jun 2023 to Jul 2025<small>NTUST</small></div>
         <div>
           <h3><a href="#muse-explorer">MuseExplorer: An AI-Powered System to Scaffold Problem Framing for Novice Designers</a><span>Master’s thesis, supervised by Dr. Neng-Hao Yu. Best Paper Award, TAICHI 2025</span></h3>
           <p>A visual AI system that helps novice designers explore the problem space before jumping to solutions, compared with a chat-based LLM in a counterbalanced within-subjects study (N = 18).</p>
         </div>
         <a href="#muse-explorer" tabindex="-1" aria-hidden="true"><img src="img/home-muse.jpg" alt="" width="900" height="600" decoding="async"></a>
+      </li>
+      <li>
+        <div class="when">Oct 2026 to present<small>TU Delft</small></div>
+        <div>
+          <h3>Spatial Friction for Everyday Smartphone Use: A Pilot Field Study<span>Pilot study for MSc graduation project, supervised by Dr. Gijs Huisman</span></h3>
+          <p>Designing a field study on whether spatial friction (apps gated behind NFC tags on participants’ own phones) reduces impulsive use, measured through logged phone use.</p>
+        </div>
+        <span class="tile" aria-hidden="true">In progress</span>
+      </li>
+      <li>
+        <div class="when">Mar to May 2026<small>TU Delft</small></div>
+        <div>
+          <h3><a href="#decentralized-mr">Decentralize Personal Computing with Mixed Reality</a><span>Research through design, individual project, supervised by Dr. Gijs Huisman</span></h3>
+          <p>A framework, grounded in Self-Determination Theory, that anchors apps to physical places and uses tangible, spatial and postural friction to interrupt impulsive use, explored with a mixed reality prototype in an exploratory study (N = 4).</p>
+        </div>
+        <a href="#decentralized-mr" tabindex="-1" aria-hidden="true"><img src="img/home-amr.jpg" alt="" width="900" height="600" decoding="async"></a>
       </li>
       <li>
         <div class="when">Jul 2022 to Apr 2023<small>NTUST</small></div>
@@ -552,8 +568,9 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
         <div>
           <h3>Supporting Adoption of a New HR System at CTBC Bank<span>Service design project with an industry client, team lead of four</span></h3>
           <p>A 14-week project on how employees in Taiwan and overseas branches could adopt a new global HR system. Twelve staff interviews across six teams showed that adoption depended less on the system than on reward rules, ownership of training and control of shared tutorial content.</p>
+          <p class="note">Project materials are not published online. I am happy to talk through the method and findings.</p>
         </div>
-        <span aria-hidden="true"></span>
+        <span class="tile" aria-hidden="true">Client project</span>
       </li>
     </ol>
   </section>
@@ -586,10 +603,10 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
     <div class="sec wrap approach">
       <div>
         <span class="kicker">Portfolio overview</span>
-        <p class="lead">I design by <b>understanding before creating</b>. About 70% of my effort goes into research: observing how people behave, finding the key issues and setting clear objectives. The remaining 30% goes into design, so that each element answers a need I have actually seen.</p>
-        <div class="ratio" role="img" aria-label="About 70% of effort goes to research and 30% to design">
-          <div><b>70%</b>Research: behaviors, key issues, clear objectives</div>
-          <div><b>30%</b>Design</div>
+        <p class="lead">My design work starts by <b>understanding behavior before designing interventions</b>: observing what people do, working out why, and only then shaping a design around it.</p>
+        <div class="flow">
+          <div class="phase"><p>Understand</p><ol><li><b>Observe</b>what people actually do</li><li><b>Diagnose</b>why it happens</li></ol></div>
+          <div class="phase"><p>Intervene</p><ol start="3"><li><b>Design</b>an intervention around it</li><li><b>Test</b>with the people it is for</li></ol></div>
         </div>
         <p>Bring Back The Lights combines products with nudges that support small behavior changes in everyday life. Cold Chain Management brings the same research approach into B2B product design, starting from the work of hospital staff. hydro Glide shows how I research, frame a problem and reach a proposal within eight days.</p>
       </div>
@@ -618,31 +635,31 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
     <div class="row half" style="align-items:center">
       <div>
         <h1 class="p-title"><img src="img/b-icon.jpg" alt="" width="85" height="150" decoding="async" loading="lazy">Bring Back The Lights</h1>
-        <p class="p-tag">Regain control of people’s life from digital products.</p>
+        <p class="p-tag">Regain control of people’s lives from digital products.</p>
         <p>"Bring Back The Lights" is a holistic experience design focused on improving digital well-being by helping individuals overcome excessive phone usage.</p>
         <p style="margin-top:.9em">We offer practical, tailored solutions that incorporate tangible devices in real-world situations, providing hands-on and immersive experiences. The design aims to enhance digital well-being in a manner that seamlessly fits into people's daily lives.</p>
-        <p class="callout">The design was showcased in an exhibition with <b>8,000+</b> audiences, receiving <b>70+ NPS</b> as a solution to improve digital well-being.</p>
+        <p class="callout">The design was showcased at an exhibition with <b>8,000+</b> visitors, where it received an <b>NPS above 70</b> as a solution for improving digital well-being.</p>
         <p class="small"><a class="textlink" href="https://youtu.be/XwXCt4SBA_Q" target="_blank" rel="noopener">Watch the demo video on YouTube</a></p>
       </div>
       <figure><img src="img/b-mosaic.jpg" alt="The three Bring Back The Lights devices on a table, the Light Ripple in use, the companion app, and panels reading Intervention Design and Tangible Interaction" width="1500" height="1328" decoding="async" loading="lazy"></figure>
     </div>
     <dl class="strip" style="--cols:1.5fr 1fr .8fr .7fr 2.3fr">
-      <div><dt>Recognition</dt><dd><img class="badges" src="img/b-awards.jpg" alt="iF Design and NTUST Department of Design award marks" width="210" height="95" decoding="async" loading="lazy">2023 IF Student Design Awards｜Short list of 300<br>2023 NTUST Department of Design｜The Best Project Award</dd></div>
-      <div><dt>Duration</dt><dd>July 2022 - April 2023, 9 months</dd></div>
-      <div><dt>Project Type</dt><dd>BSc Final Project</dd></div>
+      <div><dt>Recognition</dt><dd><img class="badges" src="img/b-awards.jpg" alt="iF Design and NTUST Department of Design award marks" width="210" height="95" decoding="async" loading="lazy">2023 iF Student Design Award｜Shortlist of 300<br>2023 NTUST Department of Design｜Best Project of the Year</dd></div>
+      <div><dt>Duration</dt><dd>July 2022 to April 2023, 9 months</dd></div>
+      <div><dt>Project Type</dt><dd>Bachelor’s final project</dd></div>
       <div><dt>Team</dt><dd>Janet Chen</dd></div>
-      <div><dt>Contribution</dt><dd>Both designers had been highly involved in the entire process of research, product design, and interface design. While I led the UX behavioral research, visual design, and developed the Arduino prototype, Janet made significant contributions to idea generation and model making.</dd></div>
+      <div><dt>Contribution</dt><dd>Both designers were highly involved in the entire process of research, product design, and interface design. While I led the UX behavioral research and visual design and developed the Arduino prototype, Janet made significant contributions to idea generation and model making.</dd></div>
     </dl>
   </header>
 
   <section class="wrap overview">
     <h2 class="h2">Behavioral Intervention Design Process</h2>
-    <p>Since the problem we chose to target is highly related to behavior-changing. We planned the project based on intervention design process (Matt Wallert, 2019) combined with research methods from behavioral science (Stephen Wendel, 2013).</p>
+    <p>Since the problem we chose to target is closely related to behavior change, we planned the project based on the intervention design process (Matt Wallaert, 2019), combined with research methods from behavioral science (Stephen Wendel, 2013).</p>
     <ol class="process">
-      <li><h4>Research &amp; Key insight</h4><p>Research related informations, identify a potential opportunity for behavior change.</p></li>
+      <li><h4>Research &amp; Key insight</h4><p>Research related information and identify a potential opportunity for behavior change.</p></li>
       <li><h4>Building Strategies</h4><p>Set the scope of the intervention by clearly articulating the desired behavior and analyzing user context.</p></li>
       <li><h4>Intervention Design</h4><p>Brainstorm potential interventions to support behavior change.</p></li>
-      <li><h4>Prototype &amp; Iterations</h4><p>3 major versions of experiment with intervention and interaction design.</p></li>
+      <li><h4>Prototype &amp; Iterations</h4><p>Three major versions of experiments with intervention and interaction design.</p></li>
       <li><h4>Testing</h4><p>Test with a larger sample size to evaluate impact.</p></li>
     </ol>
   </section>
@@ -663,8 +680,8 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
       <div class="row">
         <div class="block">
           <span class="kicker">Background</span>
-          <h2 class="h2">Problematic phone use negatively impacts modern people’s life</h2>
-          <p>Despite the convenience that phones bring to our lives, modern people often struggle with problematic phone use, which has negative effects on their career, education, sleep or even relationship with people they love.</p>
+          <h2 class="h2">Problematic phone use negatively impacts modern people’s lives</h2>
+          <p>Despite the convenience that phones bring to our lives, modern people often struggle with problematic phone use, which has negative effects on their careers, education, sleep, or even relationships with the people they love.</p>
         </div>
         <div class="stats">
           <p class="stat"><b>57%</b><span>of people feel “addicted” to their phones.</span></p>
@@ -675,55 +692,55 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
       <div class="block">
         <div class="row">
           <div class="block">
-            <span class="kicker">#14 Observation</span>
+            <span class="kicker">#14 Observations</span>
             <h2 class="h2">Initial Problem Discovery</h2>
-            <p>To further make sense of the situation and guide future research goals, we conducted 14 observations to analyze problematic phone use. After each, we interviewed observers to gather insights into their experiences.</p>
+            <p>To further make sense of the situation and guide future research goals, we conducted 14 observations to analyze problematic phone use. After each, we interviewed the person we had observed to gather insights into their experience.</p>
             <ul class="found">
-              <li><em>Discover 1</em><b>62%</b><span>of observed person were aware of negative phone use, but failed to change their behavior.</span></li>
-              <li><em>Discover 2</em><b>55%</b><span>of interviewees found it challenging to enjoy the benefits of phone while avoiding distractions.</span></li>
+              <li><em>Discover 1</em><b>62%</b><span>of observed participants were aware of their negative phone use but failed to change their behavior.</span></li>
+              <li><em>Discover 2</em><b>55%</b><span>of interviewees found it challenging to enjoy the benefits of their phones while avoiding distractions.</span></li>
             </ul>
           </div>
-          <figure style="max-width:460px"><img src="img/b-observe.jpg" alt="A person at a cafe table looking at her phone beside an open laptop" width="510" height="470" decoding="async" loading="lazy"><figcaption>Someone doomscrolling her phone in cafe</figcaption></figure>
+          <figure style="max-width:460px"><img src="img/b-observe.jpg" alt="A person at a cafe table looking at her phone beside an open laptop" width="510" height="470" decoding="async" loading="lazy"><figcaption>Someone doomscrolling on her phone in a café</figcaption></figure>
         </div>
       </div>
 
       <div class="block">
         <span class="kicker">User Research Goal</span>
-        <h2 class="h2">Defining “what is” and “what cause” problematic phone use</h2>
-        <p>Based on insights from previous interviews, we have reached a consensus that in order to assist individuals in changing their behaviors, more detailed analysis of the situation is needed.</p>
+        <h2 class="h2">Defining “what is” and “what causes” problematic phone use</h2>
+        <p>Based on insights from the previous interviews, we reached a consensus that, in order to help individuals change their behaviors, a more detailed analysis of the situation was needed.</p>
         <ul class="cards two-up">
-          <li class="card"><h3 class="h3">RQ1. What is problematic phone use and why does it occurs?</h3><p class="mute">Understand the contexts (intentions, benefits, causes) in which digital products cause distractions.</p></li>
-          <li class="card"><h3 class="h3">RQ2. Why people failed to change their behaviors?</h3><p class="mute">What have people tried?<br>Why current solutions failed to deliver?</p></li>
+          <li class="card"><h3 class="h3">RQ1. What is problematic phone use and why does it occur?</h3><p class="mute">Understand the contexts (intentions, benefits, causes) in which digital products cause distractions.</p></li>
+          <li class="card"><h3 class="h3">RQ2. Why do people fail to change their behaviors?</h3><p class="mute">What have people tried?<br>Why do current solutions fail to deliver?</p></li>
         </ul>
       </div>
 
       <div class="block">
         <span class="kicker">Screener Survey - #48 responses</span>
         <h2 class="h2">Finding potential early adopters</h2>
-        <p>In order to find potential early adopters of the product, we conducted a screening survey by asking about both positive and negative experiences with digital products. Our target participants are those who were cognizant of problematic phone use and had attempted to make changes.</p>
+        <p>In order to find potential early adopters of the product, we conducted a screening survey asking about both positive and negative experiences with digital products. Our target participants were those who were cognizant of their problematic phone use and had attempted to make changes.</p>
         <figure class="mid"><button type="button" class="zoom"><img src="img/b-survey.jpg" alt="Response example plotted on two axes, from mentioned nothing related to digital well-being to mentioned digital well-being, and from didn’t act to change to acted to change. Target users mentioned a problem, such as scrolling social media before bedtime, and a solution they tried, such as screen time limits they tend to ignore." width="1600" height="510" decoding="async" loading="lazy"></button></figure>
       </div>
 
       <div class="row">
         <div class="block">
-          <span class="kicker">#9 Potential User Interview</span>
+          <span class="kicker">#9 Potential User Interviews</span>
           <h2 class="h2">Gathering detailed experience</h2>
-          <p>We conducted 9 potential user interviews to understand different aspect of current problematic phone use, including the context of scenarios and efforts made to improve the situation.</p>
+          <p>We conducted 9 potential user interviews to understand different aspects of current problematic phone use, including the context of each scenario and the efforts made to improve the situation.</p>
         </div>
-        <figure><img src="img/b-interview.jpg" alt="An interview at an outdoor table, with an inset of a second interview indoors" width="1090" height="572" decoding="async" loading="lazy"><figcaption>Interviewing with a design student and a doctor who had tried to achieve digital wellbeing.</figcaption></figure>
+        <figure><img src="img/b-interview.jpg" alt="An interview at an outdoor table, with an inset of a second interview indoors" width="1090" height="572" decoding="async" loading="lazy"><figcaption>Interviewing a design student and a doctor who had tried to achieve digital well-being.</figcaption></figure>
       </div>
 
       <div class="callout">
         <span class="kicker">Definition of problematic phone use</span>
-        <p class="big">The phone use behavior result into negative feeling of the user. <small>(Emptiness, Self-hatred...)</small></p>
+        <p class="big">Phone use behavior that results in negative feelings for the user. <small>(Emptiness, self-hatred...)</small></p>
       </div>
 
       <div class="block">
         <span class="kicker">Key Insight 1</span>
         <h2 class="h2">Mapped journey of negative usage patterns</h2>
-        <p>People use phones for both <b>meaningful and negative ways</b>. To identify when negative usage patterns occur, we mapped out the journey by examining <b>intentions</b>, <b>triggers</b>, and <b>instances of negative use</b>.</p>
+        <p>People use phones in both <b>meaningful and negative ways</b>. To identify when negative usage patterns occur, we mapped out the journey by examining <b>intentions</b>, <b>triggers</b>, and <b>instances of negative use</b>.</p>
         <figure class="mid"><button type="button" class="zoom"><img src="img/b-journey.jpg" alt="Journey diagram. An original intention such as work, study or sleep is interrupted by triggers, mental (bored, stressed) or outside (notifications). A second intention such as replying to messages turns into negative use, a cycle of scrolling, which leads to negative feelings and impacts on the original intention: emptiness, hindered progress, delayed sleep." width="1500" height="509" decoding="async" loading="lazy"></button></figure>
-        <dl class="takeaway"><dt>Takeaway</dt><dd>Find opportunity to break away from the pattern is needed and further explored during “Gap Analysis” stage.</dd></dl>
+        <dl class="takeaway"><dt>Takeaway</dt><dd>Opportunities to break away from the pattern need to be found and further explored during the “Gap Analysis” stage.</dd></dl>
       </div>
 
       <div class="block">
@@ -731,11 +748,11 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
         <h2 class="h2">People’s struggles to implement change</h2>
         <p>After analyzing <b>150+ excerpts</b> obtained from the interviews and observations, we discovered <b>3 main challenges</b> faced by individuals when trying to achieve digital well-being:</p>
         <ul class="cards three-up">
-          <li class="card"><h4>Intention - Action Gap</h4><p>A gap exists between the desire to change and actions taken, leading to dropping planned changes and returning to old habits.</p></li>
+          <li class="card"><h4>Intention–Action Gap</h4><p>A gap exists between the desire to change and the actions taken, leading people to drop planned changes and return to old habits.</p></li>
           <li class="card"><h4>Unmotivated to seek assistance</h4><p>People tend to attribute their behavior to lack of willpower, making them reluctant to seek external assistance or gather relevant information.</p></li>
           <li class="card"><h4>Hard to keep up</h4><p>The high barrier to forming habits often causes people to give up on trying.</p></li>
         </ul>
-        <dl class="takeaway"><dt>Takeaway</dt><dd>Behavioral intervention strategies aiming to bridge the gap between intention and behavior need to be delivered by final design.</dd></dl>
+        <dl class="takeaway"><dt>Takeaway</dt><dd>Behavioral intervention strategies aiming to bridge the gap between intention and behavior need to be delivered by the final design.</dd></dl>
       </div>
     </div>
   </div></section>
@@ -753,24 +770,24 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
       <div class="block">
         <span class="kicker">Key scenarios</span>
         <h2 class="h2">Tackling the two scenarios mentioned most frequently</h2>
-        <p>During the interview, there are two most outstanding scenarios when the negative use behavior occurs.</p>
+        <p>During the interviews, two scenarios stood out as the moments when negative phone use occurs.</p>
         <div class="cards two-up">
           <div class="card line scenario">
-            <h4>Work&amp;Study</h4>
+            <h4>Work &amp; Study</h4>
             <p>People want to work/study, but they fall into the cycle of scrolling through their phones when they feel <b>bored</b> or <b>stressed</b>.</p>
-            <p class="small mute"><b>Negative outcomes:</b> feelings of emptiness, high stress, and lowering productivity.</p>
+            <p class="small mute"><b>Negative outcomes:</b> feelings of emptiness, high stress, and lower productivity.</p>
           </div>
           <div class="card line scenario">
             <h4>With the Loved Ones</h4>
-            <p>People use phone while getting along with others, decreases the quality of the time spent together.</p>
-            <p class="small mute"><b>Negative outcomes:</b> Creating a sense of alienation and potential damage to the relationship</p>
+            <p>People use their phones while spending time with others, which decreases the quality of the time spent together.</p>
+            <p class="small mute"><b>Negative outcomes:</b> a sense of alienation and potential damage to the relationship.</p>
           </div>
         </div>
         <h3 class="minor">Quotes from interviews</h3>
         <ul class="quotes">
-          <li><p>“While I should be attending class or studying, I get distracted by digital devices."</p><cite>Miss Chang</cite></li>
+          <li><p>“While I should be attending class or studying, I get distracted by digital devices.”</p><cite>Miss Chang</cite></li>
           <li><p>“Whenever I feel a bit stressed, I tend to grab my phone and mindlessly scroll through it. I lose track of time and when I snap out of it, I realize that time has passed by so quickly. It ends up making me even more stressed than before.”</p><cite>Mr. Chang</cite></li>
-          <li><p>“I really hate it when someone is eating with me but still scrolling on their phone."</p><cite>Miss Keng</cite></li>
+          <li><p>“I really hate it when someone is eating with me but still scrolling on their phone.”</p><cite>Miss Keng</cite></li>
           <li><p>“I can't change the other person, so I end up taking out my phone and checking it too.”</p><cite>Miss Chen</cite></li>
         </ul>
       </div>
@@ -778,7 +795,7 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
       <div class="block">
         <span class="kicker">Overall Journey - #5 Maps</span>
         <h2 class="h2">People’s daily struggle with unsupportive phone use</h2>
-        <p>A comprehensive journey that encompasses intentions, triggers, and negative outcomes, serving as a detailed version of the mapped journey in <em>Key Insight 1</em>. <span class="mute">e.g. working, distracted by phone, regret, back to work.</span></p>
+        <p>A comprehensive journey that encompasses intentions, triggers, and negative outcomes, serving as a detailed version of the mapped journey in <em>Key Insight 1</em>. <span class="mute">For example: working, getting distracted by the phone, regret, back to work.</span></p>
         <figure class="wide"><button type="button" class="zoom"><img src="img/b-map.jpg" alt="One of five overall journey maps, written in Chinese, tracing user goal, touchpoints, user action and sentiment across seven steps from starting work, to feeling bored or stressed, to scrolling the phone, to returning to work. The steps where stress leads to scrolling are highlighted." width="1800" height="1017" decoding="async" loading="lazy"></button></figure>
         <dl class="takeaway"><dt>Takeaway</dt><dd>This approach provided insights into the contextual aspects of problematic phone use and the cognitive processes that occur, leading to the establishment of design strategies.</dd></dl>
       </div>
@@ -790,7 +807,7 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
         <div class="row half" style="align-items:center">
           <figure><button type="button" class="zoom"><img src="img/b-micro.jpg" alt="A detailed table mapping the process of negative usage behavior action by action, for example look at the phone, pick it up, tap Instagram" width="1292" height="418" decoding="async" loading="lazy"></button></figure>
           <div class="funnel">
-            <h3>Funnel - fell bored and searching for phone</h3>
+            <h3>Funnel: feeling bored and searching for the phone</h3>
             <dl>
               <dt>Cue</dt><dd style="--w:100%">Feeling bored / Sense of phone presence</dd>
               <dt>Reaction</dt><dd style="--w:92%">Looking for the phone or engaging in other activities</dd>
@@ -812,8 +829,8 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
       <div class="row">
         <div class="block">
           <span class="kicker">Intervention Strategies</span>
-          <h2 class="h2">Design Strategies: how to intervene the behavior</h2>
-          <p>Based on the analysis of the "Create Action Funnel," we have integrated behavior change strategies from behavioral science to establish several core behavior change tactics.</p>
+          <h2 class="h2">Design Strategies: how to intervene in the behavior</h2>
+          <p>Based on the analysis of the “CREATE Action Funnel,” we integrated behavior change strategies from behavioral science to establish several core behavior change tactics.</p>
         </div>
         <figure><button type="button" class="zoom"><img src="img/b-strategy.jpg" alt="The five funnel stages linked to tactics. Intervene to prevent negative behavior: remove cue or triggers; increase friction, create pauses; utilize group dynamics. Foster positive behavior, for example putting down the phone before problematic use: provide positive behavior cues when and where negative behavior occurs; easy to try out exercises; external rewards, loss aversion." width="1500" height="901" decoding="async" loading="lazy"></button></figure>
       </div>
@@ -821,7 +838,7 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
       <div class="block">
         <span class="kicker">Intervention Design</span>
         <h2 class="h2">Explore potential solutions</h2>
-        <p>We brainstormed possible intervention ideas based on design strategies, each function is concisely recorded for future solution design.</p>
+        <p>We brainstormed possible intervention ideas based on the design strategies, recording each function concisely for future solution design.</p>
         <h3 class="minor">Examples of intervention ideas</h3>
         <ul class="cards four-up">
           <li class="card">Remove phone from sight</li>
@@ -833,7 +850,7 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
 
       <div class="block">
         <h2 class="h2" style="font-style:italic">Holistic Solution Crafting</h2>
-        <p>Based on the two key scenarios, we seek for opportunity in each specific contexts and potential touch points to deliver our intervention solutions.</p>
+        <p>Based on the two key scenarios, we looked for opportunities in each specific context and potential touchpoints to deliver our intervention solutions.</p>
         <figure class="wide">
           <div class="trio">
             <button type="button" class="zoom"><img src="img/b-jm1.jpg" alt="Sticky-note board grouping intervention ideas by scenario" width="1595" height="580" decoding="async" loading="lazy"></button>
@@ -853,31 +870,31 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
 
       <div class="block">
         <span class="kicker">Rapid Prototyping</span>
-        <h2 class="h2">Evaluating concepts &amp; iterate rapidly</h2>
+        <h2 class="h2">Evaluating concepts &amp; iterating rapidly</h2>
         <p>Throughout the process, as our understanding of users deepened and with the incorporation of feedback from interviewees and experts, we conducted three significant iterations.</p>
         <ol class="protos">
           <li>
             <img src="img/b-proto1.jpg" alt="NFC cards, a phone showing the guiding app and a small round light on a wooden table" width="515" height="425" decoding="async" loading="lazy">
-            <em class="small mute">Hi-Fi Prototype #1</em><h3>APP+Interactive Card Spots</h3>
-            <p class="small mute">Scenario NFC cards and guiding APP allow users to experiment with digital well-being methods in their daily lives.</p>
+            <em class="small mute">Hi-Fi Prototype #1</em><h3>App + Interactive Card Spots</h3>
+            <p class="small mute">NFC cards and a guiding app allow users to experiment with digital well-being methods in their daily lives.</p>
             <ul class="pc">
-              <li class="good"><svg><use href="#i-good"/></svg>Tangible interaction is attractive to potential users and precisely on site</li>
-              <li class="bad"><svg><use href="#i-bad"/></svg>Using phone to retrieve information triggered unwanted phone use</li>
+              <li class="good"><svg><use href="#i-good"/></svg>Tangible interaction attracted potential users and reached them precisely on site</li>
+              <li class="bad"><svg><use href="#i-bad"/></svg>Using the phone to retrieve information triggered unwanted phone use</li>
             </ul>
           </li>
           <li>
             <img src="img/b-proto2.jpg" alt="A phone slot with a glowing sphere beside a shelf of small guide books" width="515" height="420" decoding="async" loading="lazy">
             <em class="small mute">Hi-Fi Prototype #2</em><h3>Interactive Phone Slot + Guide Books</h3>
-            <p class="small mute">- Provide interactive phone slot to remove negative visual cue and earn rewards.<br>- Use brochure and guide books for users to find tailored solutions.</p>
+            <p class="small mute">- Provide an interactive phone slot to remove the negative visual cue and earn rewards.<br>- Use a brochure and guidebooks to help users find tailored solutions.</p>
             <ul class="pc">
-              <li class="good"><svg><use href="#i-good"/></svg>Increased barrier to grabbing for the phone</li>
-              <li class="bad"><svg><use href="#i-bad"/></svg>Users were not motivated to go through a range of guide books, which made the solutions provided by that useless</li>
+              <li class="good"><svg><use href="#i-good"/></svg>Increased the barrier to grabbing the phone</li>
+              <li class="bad"><svg><use href="#i-bad"/></svg>Users were not motivated to go through a range of guidebooks, so the solutions in them went unused</li>
             </ul>
           </li>
           <li>
             <img src="img/b-proto3.jpg" alt="The three final devices arranged on a table with books and cups" width="515" height="419" decoding="async" loading="lazy">
             <em class="small mute">Final Prototype</em><h3>Interactive Devices + Service Concept</h3>
-            <p class="small mute">- Interactive devices on site tackling most mentioned scenarios.<br>- Holistic design approach: app for exploration and service value mapping.</p>
+            <p class="small mute">- Interactive devices on site tackle the most frequently mentioned scenarios.<br>- Holistic design approach: an app for exploration and service value mapping.</p>
             <ul class="pc">
               <li class="good"><svg><use href="#i-good"/></svg>Users were attracted by the device and willing to try it out</li>
             </ul>
@@ -889,17 +906,17 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
         <div class="block">
           <span class="kicker">Tangible device exploration</span>
           <h2 class="h2">Crafting the interaction experience</h2>
-          <p>Through sketches, rendering, and Design Critiques, we refined concepts, constructing prototypes with Arduino, woodworking and 3D printing for testing.</p>
+          <p>Through sketches, renderings, and design critiques, we refined the concepts and built prototypes for testing with Arduino, woodworking, and 3D printing.</p>
           <p class="small mute">*Jin (me) contributed to function development while Janet built the physical models.</p>
         </div>
-        <figure><button type="button" class="zoom"><img src="img/b-sketches.jpg" alt="Collage of concept sketches, 3D-printed and wooden models, Arduino wiring, the Arduino code and the three lit devices" width="1270" height="1334" decoding="async" loading="lazy"></button><figcaption>All showcased sketches were created by me</figcaption></figure>
+        <figure><button type="button" class="zoom"><img src="img/b-sketches.jpg" alt="Collage of concept sketches, 3D-printed and wooden models, Arduino wiring, the Arduino code and the three lit devices" width="1270" height="1334" decoding="async" loading="lazy"></button><figcaption>All sketches shown here were created by me.</figcaption></figure>
       </div>
     </div>
   </div></section>
 
   <!-- Product Design -->
   <section class="stage deep" id="b-product"><div class="wrap">
-    <header class="stage-head"><p>Product Design</p><h2>Deliver the value to users</h2></header>
+    <header class="stage-head"><p>Product Design</p><h2>Delivering value to users</h2></header>
     <div class="blocks">
 
       <div class="row flip product">
@@ -907,7 +924,7 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
         <ul class="feats">
           <li><img src="img/b-t1.jpg" alt="Two people placing their phones beside the candle light" width="415" height="290" decoding="async" loading="lazy">
             <div><h3>Set Aside Phones, Ignite the Light</h3><p>Candlelight shines if both put their phones down.</p>
-              <ul class="tags"><li><span class="tag">Provide positive behavior cues</span>With visually distinct candle &amp; designated area for phones.</li><li><span class="tag">External rewards</span>With realistic candle lights effects.</li></ul></div></li>
+              <ul class="tags"><li><span class="tag">Provide positive behavior cues</span>With a visually distinct candle &amp; a designated area for phones.</li><li><span class="tag">External rewards</span>With realistic candlelight effects.</li></ul></div></li>
           <li><img src="img/b-t2.jpg" alt="Two people laughing over dinner with the candle light between them" width="415" height="289" decoding="async" loading="lazy">
             <div><h3>Embrace Quality Time Together</h3><p>Focus on the table and enjoy moments with your companion.</p>
               <ul class="tags"><li><span class="tag">Utilize group dynamics.</span>Place and light the candle together, focusing on others.</li><li><span class="tag">Increase friction, create pauses</span>Anyone who picks up the phone puts out the candle.</li></ul></div></li>
@@ -917,7 +934,7 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
       <div class="row product">
         <ul class="feats round">
           <li><img src="img/b-r1.jpg" alt="A phone sliding into the Light Ripple" width="272" height="273" decoding="async" loading="lazy">
-            <div><h3>Slide In, Tune In</h3><p>Slide your phone into the device, the lights goes on.</p>
+            <div><h3>Slide In, Tune In</h3><p>Slide your phone into the device, and the light goes on.</p>
               <ul class="tags"><li><span class="tag">Provide positive behavior cues</span><span class="tag">External rewards</span></li></ul></div></li>
           <li><img src="img/b-r2.jpg" alt="A hand reaching for the phone in the device" width="273" height="273" decoding="async" loading="lazy">
             <div><h3>Pause! Take a Breath</h3><p>When the urge to grab your phone strikes, Light Ripple emits calming light.</p>
@@ -935,8 +952,8 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
             <div><h3>Embark on Focus</h3><p>Place your phone within the device and begin your journey of focused time.</p>
               <ul class="tags"><li><span class="tag">Provide positive behavior cues</span><span class="tag">Easy to try out exercises</span></li></ul></div></li>
           <li><img src="img/b-p2.jpg" alt="The Light Pocket with its lower steps lit" width="415" height="289" decoding="async" loading="lazy">
-            <div><h3>Retrieve Light, Regain Focus</h3><p>The Light Pocket's slot illuminates based on your duration of focus. Collect up to four lights every half hour.</p>
-              <ul class="tags"><li><span class="tag">Remove cue / triggers</span><span class="tag">Increase friction, create pauses</span></li></ul></div></li>
+            <div><h3>Retrieve Light, Regain Focus</h3><p>The Light Pocket’s slot lights up based on how long you stay focused. Collect up to four lights every half hour.</p>
+              <ul class="tags"><li><span class="tag">Remove cues / triggers</span><span class="tag">Increase friction, create pauses</span></li></ul></div></li>
         </ul>
       </div>
 
@@ -963,30 +980,30 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
           <span class="kicker">Business Model</span>
           <h2 class="h2">Make the service desirable and feasible</h2>
           <p>This project operates on a two-way value exchange with its partners. Partners benefit by increasing footfall, enhancing their brand image, and boosting customer satisfaction. In return, the project expands its user base and engagement reach through partner venues.</p>
-          <p>Together, this collaborative model effectively promotes improved digital wellness for users.</p>
+          <p>Together, this collaborative model promotes better digital well-being for users.</p>
         </div>
         <figure><button type="button" class="zoom"><img src="img/b-model.jpg" alt="Value exchange between the service, shops and participants. The service enhances customer satisfaction for shops and shops reach participants for the service; the service improves digital wellness for participants; participants consume at shops and shops provide services." width="1350" height="635" decoding="async" loading="lazy"></button></figure>
       </div>
 
       <div class="block">
         <span class="kicker">Concept Validation</span>
-        <h2 class="h2">Gather feedbacks firsthand</h2>
-        <p>We showcased the design concept in an exhibition with <b>8,000+ audiences</b>, allowing viewers to freely interact with each devices under different scenarios settings.</p>
+        <h2 class="h2">Gathering feedback firsthand</h2>
+        <p>We showcased the design concept at an exhibition with <b>8,000+ visitors</b>, allowing them to interact freely with each device in different scenario settings.</p>
         <figure class="wide"><img src="img/b-expo.jpg" alt="Visitors trying the devices at the exhibition stand, with the project boards behind" width="1700" height="795" decoding="async" loading="lazy"></figure>
         <div class="row half feedback">
           <div>
-            <p>The overall feedback is very positive, with the <b><em>Light of Togetherness</em></b> being the most appealing concept, while the possibility of mass-producing <b><em>Light Ripple</em></b> was discussed with two company.</p>
+            <p>The overall feedback was very positive, with the <b><em>Light of Togetherness</em></b> being the most appealing concept, while the possibility of mass-producing <b><em>Light Ripple</em></b> was discussed with two companies.</p>
             <ul style="color:var(--good)">
               <li>“People nowadays really need these for mental health.” - Psychologist</li>
-              <li>“This is a much needed concepts, especially the candle for gathering.” - Designer</li>
+              <li>“This is a much-needed concept, especially the candle for gatherings.” - Designer</li>
               <li>“This light naturally encourages people to put down their phones!” - Student of NTUST</li>
             </ul>
           </div>
           <div>
             <p>Wireless charging was recommended for both commercial feasibility and to attract users.</p>
             <ul style="color:#f08a5d">
-              <li>“To make the business model work, the product it’s should be able to earn money itself. For example, wireless charging service.” - Design Director, UXI Design Co.Ltd</li>
-              <li>“I will be more attracted if there’s wireless charging function” - EMBA Student of NTUST</li>
+              <li>“To make the business model work, the product should be able to earn money by itself, for example through a wireless charging service.” - Design Director, UXI Design Co., Ltd.</li>
+              <li>“I would be more attracted if there were a wireless charging function.” - EMBA Student of NTUST</li>
             </ul>
           </div>
         </div>
@@ -999,7 +1016,7 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
     <header class="stage-head"><p>Reflection</p><h2>Highlights of the project</h2></header>
     <div class="blocks">
       <div class="cards three-up reflect">
-        <div class="card line"><h4>Behavior Science as a Strategic Approach</h4><p>The project fundamentally changed my approach to design research and problem-solving. Instead of relying solely on familiar design thinking methodologies, I immersed myself in the <b>application of behavioral psychology in design</b>, self-taught through reading two foundational books on the subject, aiming to influence <b>real, measurable behavior change</b>. This preparation allowed me to strategically plan user studies, define clear behavioral goals, and align design interventions with psychological insights that shaped more meaningful outcomes.</p></div>
+        <div class="card line"><h4>Behavioral Science as a Strategic Approach</h4><p>The project fundamentally changed my approach to design research and problem-solving. Instead of relying solely on familiar design thinking methodologies, I immersed myself in the <b>application of behavioral psychology in design</b>, self-taught through reading two foundational books on the subject, aiming to influence <b>real, measurable behavior change</b>. This preparation allowed me to strategically plan user studies, define clear behavioral goals, and align design interventions with psychological insights that shaped more meaningful outcomes.</p></div>
         <div class="card line"><h4>Tangible Interaction to Engage Users</h4><p>Another breakthrough came from moving beyond the default assumption that everything can be solved with an app. By <b>introducing tangible interaction devices into the user’s environment</b>, we created <b>subtle yet powerful nudges</b> that influenced user behavior without relying on their smartphones. This approach helped avoid triggering unwanted phone usage and fostered natural engagement. The outcome was a more direct, immediate, and effective behavioral shift, one that digital interfaces alone often struggle to achieve.</p></div>
         <div class="card line"><h4>Holistic Service Design for Integrated Experiences</h4><p>The project motivated me to <b>think about the entire service ecosystem</b>. Rather than treating each touchpoint as a standalone element, I considered how to <b>seamlessly connect different components</b>—physical products, digital interfaces, partner shops, and user environments. By aiming to collaborate with actual shops and integrating the system into everyday user contexts, I learned to balance user needs with business objectives. This holistic approach ensured that the solution was not only appealing to users but also commercially feasible in real-world scenarios.</p></div>
       </div>
@@ -1007,7 +1024,7 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
       <div class="row">
         <div class="block">
           <h2 class="h2" style="font-style:italic">If I had more time, I would:</h2>
-          <p><b>Launch design study on site</b><br>Carefully evaluate the desirability and usability of the products in realistic environments, such as cafes or libraries.</p>
+          <p><b>Run a design study on site</b><br>Carefully evaluate the desirability and usability of the products in realistic environments, such as cafes or libraries.</p>
           <p><b>Elevate project influence</b><br>Publish the work in conferences or other mediums to further influence the field.</p>
         </div>
         <figure><img src="img/b-press.jpg" alt="Media coverage of the project and the two project members at the exhibition" width="755" height="560" decoding="async" loading="lazy"><figcaption>Left: media exposure from Da Ai TV, PC Home News, Yahoo News, and CNA. Right: project members at our exhibition in the Taipei Nangang Exhibition Center.</figcaption></figure>
@@ -1031,16 +1048,16 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
         <p class="p-tag" style="margin-bottom:0">Empowering Medical Cold Chain with Real-time Monitoring and Accident Response Enhancement</p>
       </div>
       <div class="two" style="margin-top:0">
-        <div><h4>The Challenge</h4><p>Enhancing real-time monitoring and accident response capabilities for medical workers to effectively monitor the storage condition of medications in real-time, ultimately leads to avoiding the deterioration of drugs.</p></div>
-        <div><h4>The Outcome</h4><p>Provide a warning system that allows users to quickly assess the priority of accident handling, along with a step-by-step guide to resolve various issues.</p></div>
+        <div><h4>The Challenge</h4><p>Enhancing real-time monitoring and accident response capabilities so that medical workers can monitor the storage conditions of medications in real time and prevent drugs from deteriorating.</p></div>
+        <div><h4>The Outcome</h4><p>A warning system that allows users to quickly assess the priority of accident handling, along with a step-by-step guide to resolving various issues.</p></div>
       </div>
     </div>
     <dl class="strip" style="--cols:1.7fr 1fr .9fr 1.2fr 2.2fr">
-      <div><dt>Client</dt><dd><img class="badges" src="img/c-advantech.jpg" alt="Advantech" style="height:24px" width="350" height="70" decoding="async" loading="lazy">Advantech, a leading IoT systems company, holds No.1 Position in the Worldwide industrial PC market with a 41% share.</dd></div>
-      <div><dt>Duration</dt><dd>June 2023 - Aug 2023, 3 months</dd></div>
+      <div><dt>Client</dt><dd><img class="badges" src="img/c-advantech.jpg" alt="Advantech" style="height:24px" width="350" height="70" decoding="async" loading="lazy">Advantech, a leading IoT systems company, holds the No. 1 position in the worldwide industrial PC market with a 41% share.</dd></div>
+      <div><dt>Duration</dt><dd>June 2023 to August 2023, 3 months</dd></div>
       <div><dt>Project Type</dt><dd>Professional Project</dd></div>
-      <div><dt>Team</dt><dd>Celine Huang｜UIUX Designer<br>Eunice Wu｜Project Manager</dd></div>
-      <div><dt>Contribution</dt><dd>・Leading the team through user research and analyzing user needs<br>・Collaborated closely with product manager to develop a monitoring and accident response system</dd></div>
+      <div><dt>Team</dt><dd>Celine Huang｜UI/UX Designer<br>Eunice Wu｜Project Manager</dd></div>
+      <div><dt>Contribution</dt><dd>・Led the team through user research and the analysis of user needs<br>・Collaborated closely with the product manager to develop a monitoring and accident response system</dd></div>
     </dl>
   </header>
   <figure class="bleed"><img src="img/c-hero.jpg" alt="Five screens of the redesigned cold chain platform: monitoring cards, an anomaly alert, a floor map and event records" width="2400" height="890" decoding="async" loading="lazy"></figure>
@@ -1049,9 +1066,9 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
     <div class="block">
       <span class="kicker">Design Process</span>
       <h2 class="h2">Agile Design Process within three months</h2>
-      <p>Adopted an <b>Agile methodology</b>, we executed a <b>hypothesis-driven</b> approach with continuously reframing hypotheses and conducting 6 stakeholder interviews to develop and refine key functionalities for healthcare monitoring solutions, all within a three-month timeline.</p>
+      <p>Adopting an <b>Agile methodology</b>, we took a <b>hypothesis-driven</b> approach, continuously reframing hypotheses and conducting 6 stakeholder interviews to develop and refine key functionalities for healthcare monitoring solutions, all within a three-month timeline.</p>
       <ol class="process">
-        <li><h4>Forming Hypothesis</h4><p>We formed initial hypotheses based on prior experience of Product managers.</p></li>
+        <li><h4>Forming Hypothesis</h4><p>We formed initial hypotheses based on the product managers’ prior experience.</p></li>
         <li><h4>Research</h4><p>Validating the hypothesis through literature reviews and stakeholder interviews, focusing on pain points and technical requirements.</p></li>
         <li><h4>Function Design</h4><p>Driven by confirmed needs, creating targeted features for healthcare environments.</p></li>
         <li><h4>Design Critique</h4><p>Iterated designs through expert feedback to ensure alignment with user needs and research insights.</p></li>
@@ -1062,8 +1079,8 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
       <span class="kicker">Project Background</span>
       <h2 class="h2">Challenging Medical Storage Monitoring</h2>
       <div class="bg-grid">
-        <div class="card rose"><h4>Strict and Complex Quality Control Requirements</h4><p>Medications require strict storage conditions*, even slight deviations potentially degrading their effectiveness. Current monitoring practices involve manual checks of refrigeration equipment and handwritten logs, which are prone to human error and inefficiencies.</p><p class="small mute" style="margin-top:8px">*E.g. mRNA vaccines like Pfizer’s COVID-19 vaccine must be stored at -70°C</p></div>
-        <div class="card rose"><h4>Challenges in Managing Extensive Medication Inventories</h4><p>Hospitals store large quantities of medications, making it hard to immediately fix temperature and humidity controls under manual supervision. This leads to delayed responses and confusion about addressing issues.</p></div>
+        <div class="card rose"><h4>Strict and Complex Quality Control Requirements</h4><p>Medications require strict storage conditions*, and even slight deviations can degrade their effectiveness. Current monitoring practices involve manual checks of refrigeration equipment and handwritten logs, which are prone to human error and inefficiency.</p><p class="small mute" style="margin-top:8px">*For example, mRNA vaccines such as Pfizer’s COVID-19 vaccine must be stored at −70°C.</p></div>
+        <div class="card rose"><h4>Challenges in Managing Extensive Medication Inventories</h4><p>Hospitals store large quantities of medications, making it hard to immediately fix temperature and humidity controls under manual supervision. This leads to delayed responses and confusion about how to address issues.</p></div>
         <figure><img src="img/c-fridge.jpg" alt="A double-door vaccine refrigerator in a hospital" width="445" height="699" decoding="async" loading="lazy"><figcaption>Vaccine Refrigerator used by our customer</figcaption></figure>
       </div>
     </div>
@@ -1084,21 +1101,21 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
       <div class="block">
         <span class="kicker">Initial Hypothesis</span>
         <h2 class="h2">In-house understanding of the problem space</h2>
-        <p>By discussing with product managers and marketers and reviewing regulatory requirements and best practices for pharmaceutical storage, we identified two main challenges that need to be validated in future research.</p>
+        <p>By discussing with product managers and marketers and reviewing regulatory requirements and best practices for pharmaceutical storage, we identified two main challenges that needed to be validated in further research.</p>
       </div>
       <div class="row">
         <div class="block">
-          <h3 class="h3">Hypothesis1. Insufficient monitoring support</h3>
-          <p>Medical sites <b>require an intuitive overview of timely monitoring data</b>, but the current system only provides list views. This limitation makes it difficult to identify information.</p>
+          <h3 class="h3">Hypothesis 1. Insufficient monitoring support</h3>
+          <p>Medical sites <b>require an intuitive overview of timely monitoring data</b>, but the current system only provides list views. This limitation makes it difficult to find key information.</p>
         </div>
         <figure><button type="button" class="zoom"><img src="img/c-hyp1.jpg" alt="The current monitoring data screen, a plain table of stations, annotated: limited information hierarchy" width="1470" height="500" decoding="async" loading="lazy"></button><figcaption>Current Monitoring data view: lists of monitoring stations</figcaption></figure>
       </div>
       <div class="row">
         <div class="block">
-          <h3 class="h3">Hypothesis2. Under-supported anomaly events handling</h3>
+          <h3 class="h3">Hypothesis 2. Under-supported anomaly event handling</h3>
           <p>The current system provides only a simple list of anomaly events <b>without clearly highlighting the problems and supporting event handling</b>, which is crucial in a strict medical management context.</p>
         </div>
-        <figure><button type="button" class="zoom"><img src="img/c-hyp2.jpg" alt="The current system overview screen, annotated: unclear event information" width="1700" height="496" decoding="async" loading="lazy"></button><figcaption>Current system overview: lack of distinct event situation and event handling support</figcaption></figure>
+        <figure><button type="button" class="zoom"><img src="img/c-hyp2.jpg" alt="The current system overview screen, annotated: unclear event information" width="1700" height="496" decoding="async" loading="lazy"></button><figcaption>Current system overview: no clear event status and no support for event handling</figcaption></figure>
       </div>
     </div>
   </div></section>
@@ -1109,28 +1126,28 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
     <div class="blocks">
     <div class="row" style="align-items:center">
       <div class="block">
-        <span class="kicker">#6 Stakeholder Interview</span>
-        <h2 class="h2">Identify Current Challenges in monitoring and handling anomaly events</h2>
-        <p>We conducted detailed interviews with <b>domain experts, hospital</b> and <b>clinic staff</b> including pharmacists and maintenance personnel, to gather insights on the current challenges faced with existing monitoring systems.</p>
+        <span class="kicker">#6 Stakeholder Interviews</span>
+        <h2 class="h2">Identifying current challenges in monitoring and handling anomaly events</h2>
+        <p>We conducted detailed interviews with <b>domain experts</b> and <b>hospital and clinic staff</b>, including pharmacists and maintenance personnel, to gather insights into the challenges they face with existing monitoring systems.</p>
       </div>
-      <figure><img src="img/c-interview.jpg" alt="Three team members interviewing a hospital doctor at his desk" width="892" height="437" decoding="async" loading="lazy"><figcaption>Interviewing an hospital doctor with current monitoring challenges</figcaption></figure>
+      <figure><img src="img/c-interview.jpg" alt="Three team members interviewing a hospital doctor at his desk" width="892" height="437" decoding="async" loading="lazy"><figcaption>Interviewing a hospital doctor about current monitoring challenges</figcaption></figure>
     </div>
 
     <div class="block">
       <span class="kicker">Research Findings</span>
       <h2 class="h2">Difficulties in Handling Anomaly Events</h2>
-      <p>Front-line staff are too busy which may leads to <b>failure of receiving and responding to anomaly notifications promptly</b>. This can lead to delays in addressing issues and <b>exceed temperature tolerance limits</b>.</p>
+      <p>Front-line staff are often too busy, which may lead to <b>failing to receive and respond to anomaly notifications promptly</b>. This can delay the response and let storage conditions <b>exceed temperature tolerance limits</b>.</p>
     </div>
 
     <div class="block">
-      <span class="kicker">Multiple Character CJM</span>
+      <span class="kicker">Multi-role CJM</span>
       <h2 class="h2">Analyzing Anomaly Handling Process</h2>
       <p>By organizing interview records into a detailed customer journey map (CJM), I was able to effectively <b>identify user needs and pain points</b> to inform system design.</p>
       <h3 class="minor">Characters</h3>
       <ul class="roles">
-        <li class="r1"><img src="img/c-av1.jpg" alt="" width="130" height="150" decoding="async" loading="lazy"><div><b>On-site Personnel</b><span>Possess basic emergency response knowledge</span></div></li>
+        <li class="r1"><img src="img/c-av1.jpg" alt="" width="130" height="150" decoding="async" loading="lazy"><div><b>On-site Personnel</b><span>Possesses basic emergency response knowledge</span></div></li>
         <li class="r2"><img src="img/c-av2.jpg" alt="" width="130" height="150" decoding="async" loading="lazy"><div><b>Management Personnel</b><span>Responsible for managing drug storage equipment</span></div></li>
-        <li class="r3"><img src="img/c-av3.jpg" alt="" width="130" height="150" decoding="async" loading="lazy"><div><b>Chief of Pharmacy Department</b><span>Oversee emergency response procedures and personnel</span></div></li>
+        <li class="r3"><img src="img/c-av3.jpg" alt="" width="130" height="150" decoding="async" loading="lazy"><div><b>Chief of Pharmacy Department</b><span>Oversees emergency response procedures and personnel</span></div></li>
       </ul>
     <div class="scrollx" tabindex="0" role="region" aria-label="Customer journey map by role and stage">
       <table class="cjm">
@@ -1138,7 +1155,7 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
         <tbody>
           <tr class="r1"><th scope="row">On-site Personnel</th>
             <td><p class="goal">Confirm the anomaly details, identify the location of the anomaly, and reach out to the person in charge</p><em>Pain Points:</em><ul><li>Difficulty noticing notifications promptly</li><li>Difficulty locating the anomaly</li></ul></td>
-            <td><p class="goal">Handle the anomaly according to the emergency instructions</p><em>Pain Points:</em><ul><li>New staffs are not familiar with the handling procedures</li><li>Difficulty determining the appropriate course of action</li></ul></td>
+            <td><p class="goal">Handle the anomaly according to the emergency instructions</p><em>Pain Points:</em><ul><li>New staff are not familiar with the handling procedures</li><li>Difficulty determining the appropriate course of action</li></ul></td>
             <td><p class="goal">Prevent the on-site alarm from disturbing patient rest and the work of other colleagues</p><em>Pain Points:</em><ul><li>Unable to silence or pause alarms</li></ul></td>
             <td></td><td></td></tr>
           <tr class="r2"><th scope="row">Management Personnel</th>
@@ -1146,7 +1163,7 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
             <td><p class="goal">Assist front-line personnel in handling anomalies</p><em>Pain Points:</em><ul><li>High communication costs via phone calls</li></ul></td>
             <td></td>
             <td><p class="goal">Record the event handling method for future reference</p><em>Pain Points:</em><ul><li>Sometimes forget to make notes</li></ul></td>
-            <td><p class="goal">Record the cause of the incident and the handling method for future reference</p><em>Pain Points:</em><ul><li>Forget to record, difficult to store paper records for many years</li></ul></td></tr>
+            <td><p class="goal">Record the cause of the incident and the handling method for future reference</p><em>Pain Points:</em><ul><li>Forget to record; paper records are hard to keep for many years</li></ul></td></tr>
           <tr class="r3"><th scope="row">Chief of Pharmacy Department</th>
             <td></td><td></td>
             <td><p class="goal">Confirm the anomaly details and check if someone is handling the situation</p><em>Pain Points:</em><ul><li>Constantly disturbed by repeated alarm notifications, unable to rest while off duty</li></ul></td>
@@ -1173,10 +1190,10 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
     <div class="blocks">
       <div class="goalband">
         <span class="kicker">Design Goal</span>
-        <p class="big">Enable users to quickly responses to alerts and troubleshooting, enhancing the efficiency and accuracy of emergency medication management.</p>
+        <p class="big">Enable users to respond quickly to alerts and troubleshoot, enhancing the efficiency and accuracy of emergency medication management.</p>
         <div class="row half" style="margin-top:26px;gap:20px clamp(30px,4.5vw,68px)">
-          <div><h3>1. Clear and real-time anomaly alerts</h3><p class="small">Provide immediate and clear notifications about temperature anomalies, including on-site sound alarm, detailed anomaly data, the location of the issue.</p></div>
-          <div><h3>2. Real-time access to essential information</h3><p class="small">Ensure that medical professionals have immediate access to all necessary information when responding to temperature anomalies, such as the responsible person, historical trends and relevant emergency SOP.</p></div>
+          <div><h3>1. Clear and real-time anomaly alerts</h3><p class="small">Provide immediate and clear notifications about temperature anomalies, including on-site sound alarms, detailed anomaly data, and the location of the issue.</p></div>
+          <div><h3>2. Real-time access to essential information</h3><p class="small">Ensure that medical professionals have immediate access to all necessary information when responding to temperature anomalies, such as the responsible person, historical trends, and the relevant emergency SOP.</p></div>
         </div>
       </div>
       <div class="block">
@@ -1184,9 +1201,9 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
           <div class="block">
             <span class="kicker">Function Development</span>
             <h2 class="h2">Product Planning</h2>
-            <p>To ensure the clarity and effectiveness of the proposed functions, I proposed several functions along with User Flow methodologies. By reviewing and refining these user flows with product managers and peer designers, I could identify potential usability issues and optimize the user experience.</p>
+            <p>To ensure the clarity and effectiveness of the proposed functions, I proposed several functions along with their user flows. By reviewing and refining these user flows with product managers and peer designers, I could identify potential usability issues and optimize the user experience.</p>
           </div>
-          <figure><button type="button" class="zoom"><img src="img/c-proposals.jpg" alt="Four proposal slides: site floor plan view, refrigerator layout view, a physical layout card on a refrigerator, and an anomaly SOP guide" width="1300" height="741" decoding="async" loading="lazy"></button><figcaption>Initial function proposals by me, including monitoring map view, station details and anomaly handling SOP</figcaption></figure>
+          <figure><button type="button" class="zoom"><img src="img/c-proposals.jpg" alt="Four proposal slides: site floor plan view, refrigerator layout view, a physical layout card on a refrigerator, and an anomaly SOP guide" width="1300" height="741" decoding="async" loading="lazy"></button><figcaption>My initial function proposals, including a monitoring map view, station details, and an anomaly handling SOP</figcaption></figure>
         </div>
         <figure class="wide"><button type="button" class="zoom"><img src="img/c-flow.jpg" alt="User flow diagram of the proposed functions" width="1750" height="528" decoding="async" loading="lazy"></button><figcaption>User flow of proposed functions</figcaption></figure>
       </div>
@@ -1199,16 +1216,16 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
     <div class="block">
       <span class="kicker">Function Development</span>
       <h2 class="h2">Rapid Iterative Design</h2>
-      <p>To accelerate the development process and ensure that the CCM SaaS product meets the needs of users, I adopted a rapid iterative design approach. This involved working closely with the Product Manager and UI/UX Designers to conduct daily design reviews and iterations. This collaborative approach allowed me to quickly identify and address design issues, refine user flows, and ensure that the product was aligned with user needs.</p>
+      <p>To accelerate the development process and ensure that the CCM SaaS product meets the needs of users, I adopted a rapid iterative design approach. This involved working closely with the product manager and UI/UX designers to conduct daily design reviews and iterations. This collaborative approach allowed me to quickly identify and address design issues, refine user flows, and ensure that the product was aligned with user needs.</p>
     </div>
     <figure class="wide"><div class="scrollx"><button type="button" class="zoom"><img src="img/c-iter.jpg" alt="Iteration example, alarm popup: the version 3 prototype, the version 7 prototype and the final design side by side, with the parts that worked and did not work marked" width="1800" height="466" decoding="async" loading="lazy"></button></div></figure>
     <ol class="iters">
-      <li><span class="pill">Ver3 Prototype</span><p>First hifi prototype following original design system.</p>
-        <ul class="pc"><li class="good"><svg><use href="#i-good"/></svg>The anomaly handling instructions is clear and informative</li><li class="bad"><svg><use href="#i-bad"/></svg>The location information and anomaly info isn’t visually clear for efficient understanding</li></ul></li>
+      <li><span class="pill">Ver3 Prototype</span><p>First hi-fi prototype following the original design system.</p>
+        <ul class="pc"><li class="good"><svg><use href="#i-good"/></svg>The anomaly handling instructions are clear and informative</li><li class="bad"><svg><use href="#i-bad"/></svg>The location and anomaly information isn’t visually clear enough to understand quickly</li></ul></li>
       <li><span class="pill">Ver7 Prototype</span><p>Enhanced error message hierarchy.</p>
-        <ul class="pc"><li class="good"><svg><use href="#i-good"/></svg>The error message: numbers, standard, time, location is very clear and obvious</li><li class="bad"><svg><use href="#i-bad"/></svg>Potential information overload with handling suggestion and handling progress presented all together</li></ul></li>
+        <ul class="pc"><li class="good"><svg><use href="#i-good"/></svg>The error message (values, standard, time, location) is very clear and easy to spot</li><li class="bad"><svg><use href="#i-bad"/></svg>Potential information overload, with handling suggestions and handling progress presented all together</li></ul></li>
       <li><span class="pill">Final Design</span><p>Relocating handling information with clear entry points, enhancing information hierarchy.</p>
-        <ul class="pc"><li class="good"><svg><use href="#i-good"/></svg>Clear hierarchy with easy access functions. Clear entry point for map view to locate abnormal station</li></ul></li>
+        <ul class="pc"><li class="good"><svg><use href="#i-good"/></svg>Clear hierarchy with easy-to-access functions. A clear entry point to the map view for locating the abnormal station</li></ul></li>
     </ol>
   </div></section>
 
@@ -1221,9 +1238,9 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
           <div class="block">
             <span class="kicker">Final Solution</span>
             <h2 class="h2">Anomaly Handling</h2>
-            <p>The process of anomaly handling is especially crucial but not well-supported by the original product. I proposed a series of functions to clearly inform anomaly information to onsite workers and support the handling process with a variety of key needs identified.</p>
+            <p>Anomaly handling is especially crucial but was not well supported by the original product. I proposed a series of functions that clearly present anomaly information to on-site workers and support the handling process, based on the key needs we identified.</p>
           </div>
-          <figure class="before"><span class="pill grey">Before</span><img src="img/c-before1.jpg" alt="The previous overview screen" width="620" height="327" decoding="async" loading="lazy"><figcaption>Previous interface didn’t provide clear event information and further handling support</figcaption></figure>
+          <figure class="before"><span class="pill grey">Before</span><img src="img/c-before1.jpg" alt="The previous overview screen" width="620" height="327" decoding="async" loading="lazy"><figcaption>The previous interface didn’t provide clear event information or further handling support</figcaption></figure>
         </div>
         <figure class="wide"><div class="scrollx"><button type="button" class="zoom"><img src="img/c-after1.jpg" alt="The redesigned anomaly popup with six numbered callouts: clear anomaly information, identify anomaly location, map view to identify location, person in charge contact, anomaly handling guide, and anomaly handling status. A pause alarm control avoids disturbing other workers during handling." width="1800" height="692" decoding="async" loading="lazy"></button></div></figure>
       </div>
@@ -1233,23 +1250,23 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
           <div class="block">
             <span class="kicker">Final Solution</span>
             <h2 class="h2">Card Monitor View</h2>
-            <p>Based on the interviews, we identified a <b>clear view of monitoring stations</b> and its department was necessary to enhance trust in digital systems, improve usability, reduce information overload and to let medical workers identify department in charge efficiently.</p>
+            <p>Based on the interviews, we found that a <b>clear view of monitoring stations</b> and their departments was necessary to enhance trust in digital systems, improve usability, reduce information overload, and let medical workers identify the department in charge efficiently.</p>
           </div>
-          <figure class="before"><span class="pill grey">Before</span><img src="img/c-before2.jpg" alt="The previous monitoring list screen" width="750" height="385" decoding="async" loading="lazy"><figcaption>Previous interface couldn’t show more than 10 monitoring data in one page, failed to meet the needs of monitoring center.</figcaption></figure>
+          <figure class="before"><span class="pill grey">Before</span><img src="img/c-before2.jpg" alt="The previous monitoring list screen" width="750" height="385" decoding="async" loading="lazy"><figcaption>The previous interface couldn’t show more than 10 monitoring entries on one page, which did not meet the needs of monitoring centers.</figcaption></figure>
         </div>
         <figure class="wide"><div class="scrollx"><button type="button" class="zoom"><img src="img/c-after2.jpg" alt="The card monitor view groups stations by department. Callout 1: clear realtime sensing data view with location structure. Callout 2: clear status indicator, with four states: normal, data anomaly with no immediate response needed, data anomaly alert activated, and alert paused while handling is in progress." width="1800" height="933" decoding="async" loading="lazy"></button></div></figure>
-        <figure class="aside"><img src="img/c-center.jpg" alt="A monitoring center room with a wall display and a desk monitor" width="745" height="290" decoding="async" loading="lazy"><figcaption>The mode can be deployed to monitoring center or personal computer to access timely monitoring data.</figcaption></figure>
+        <figure class="aside"><img src="img/c-center.jpg" alt="A monitoring center room with a wall display and a desk monitor" width="745" height="290" decoding="async" loading="lazy"><figcaption>The mode can be used in a monitoring center or on a personal computer to access timely monitoring data.</figcaption></figure>
       </div>
     </div>
   </div></section>
 
   <section class="stage"><div class="wrap">
-    <header class="stage-head"><p>Impacts</p><h2>A Major Revision of Cold Chain Platform</h2></header>
+    <header class="stage-head"><p>Impacts</p><h2>A Major Revision of the Cold Chain Platform</h2></header>
     <div class="blocks">
       <div class="block">
         <div class="cards two-up">
-          <div class="card soft"><h4>Over 60 Pages Design Handoff</h4><p>There’s actually a lot more I’ve contributed to! While I mainly worked on anomaly handling processes, by working closely with Celine and Eunice as a team, we delivered a variety of functions including <b><em>Monitoring Settings, Reports Export, Device Management</em></b> to meet needs from system integrators, storage condition data report writers, and more.</p></div>
-          <div class="card soft"><h4>Positive Market Feedbacks</h4><p>The product manager launched our proposals with marketers from the Europe and Japan branch. By interviewing potential customers worldwide, the concept proved itself to be <b>desirable for medical customers</b>. Then, it had been put on the schedule for development.</p><p style="margin-top:10px"><b>“This is exactly what we need to push our products oversea”</b> - David, Product Manager</p></div>
+          <div class="card soft"><h4>Over 60 Pages of Design Handoff</h4><p>There’s actually a lot more I contributed to! While I mainly worked on anomaly handling, Celine, Eunice and I worked closely as a team to deliver a variety of functions, including <b><em>Monitoring Settings, Reports Export, Device Management</em></b> to meet the needs of system integrators, storage condition report writers, and more.</p></div>
+          <div class="card soft"><h4>Positive Market Feedback</h4><p>The product manager shared our proposals with marketers from the Europe and Japan branches. Through interviews with potential customers worldwide, the concept proved to be <b>desirable for medical customers</b>. It was then put on the development schedule.</p><p style="margin-top:10px"><b>“This is exactly what we need to push our products overseas.”</b> - David, Product Manager</p></div>
         </div>
         <figure class="wide"><button type="button" class="zoom"><img src="img/c-handoff.jpg" alt="Four more screens from the design handoff: station detail, event records and settings" width="1590" height="592" decoding="async" loading="lazy"></button></figure>
       </div>
@@ -1257,12 +1274,12 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
       <div class="row">
         <div class="block">
           <span class="kicker">Reflection</span>
-          <h2 class="h2">An valuable journey with complex B2B product</h2>
-          <p>The SaaS product is one of the most complicated <b>B2B products</b> I’ve designed, each <b>design decisions is interconnected</b> so any modification may have significant impact to overall system structure and user flows. We spent huge amount of time understanding the current system, customers and users to deliver <b>feasible and practical solutions</b> to the customer / user needs. It had been a remarkable growth journey, with the experience of deep understanding of the intersection between user need, stakeholders and product possibilities, I am excited to apply these insights to my future adventures, constantly pushing the boundaries of user-centric design.</p>
+          <h2 class="h2">A valuable journey with a complex B2B product</h2>
+          <p>This SaaS product is one of the most complicated <b>B2B products</b> I’ve designed. Its <b>design decisions are interconnected</b>, so any modification may have a significant impact on the overall system structure and user flows. We spent a great deal of time understanding the current system, customers, and users to deliver <b>feasible and practical solutions</b> to customer and user needs. It was a remarkable journey of growth. Having gained a deeper understanding of the intersection between user needs, stakeholders, and product possibilities, I am excited to apply these insights to future work and keep pushing the boundaries of user-centered design.</p>
         </div>
         <div class="duo">
-          <figure><img src="img/c-building.jpg" alt="The Advantech building under a blue sky" width="570" height="979" decoding="async" loading="lazy"><figcaption>Beautiful building where the incredible journey took place.</figcaption></figure>
-          <figure><img src="img/c-present.jpg" alt="Presenting the design on a large screen to a seated audience" width="950" height="615" decoding="async" loading="lazy"><figcaption>Me presenting the design to high-level managers in Advantech including vice president of Service IoT division.</figcaption></figure>
+          <figure><img src="img/c-building.jpg" alt="The Advantech building under a blue sky" width="570" height="979" decoding="async" loading="lazy"><figcaption>The beautiful building where this journey took place.</figcaption></figure>
+          <figure><img src="img/c-present.jpg" alt="Presenting the design on a large screen to a seated audience" width="950" height="615" decoding="async" loading="lazy"><figcaption>Presenting the design to senior managers at Advantech, including the vice president of the Service IoT division.</figcaption></figure>
         </div>
       </div>
     </div>
@@ -1460,10 +1477,10 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
     <figure class="r-fig"><button type="button" class="zoom"><img src="img/r-muse-overview.jpg" alt="Three steps of MuseExplorer side by side: describing a design challenge, exploring aspects on a card-based map, and framing problem statements" width="2400" height="825" decoding="async" loading="lazy"></button><figcaption>Overview of MuseExplorer. Users describe the problem background, explore the problem space through AI-scaffolded key elements, and frame hierarchical problem statements.</figcaption></figure>
     <dl class="strip" style="--cols:1.3fr 1fr 1.2fr 1.6fr 1.5fr">
       <div><dt>Type</dt><dd>Master’s thesis, Department of Design, National Taiwan University of Science and Technology. Supervisor: Dr. Neng-Hao Yu</dd></div>
-      <div><dt>Year</dt><dd>Defended July 2025</dd></div>
+      <div><dt>Year</dt><dd>Defended July 2025, degree conferred 2026</dd></div>
       <div><dt>Recognition</dt><dd>Best Paper Award, TAICHI 2025</dd></div>
-      <div><dt>Built with</dt><dd>Next.js, React, Firebase Genkit, Gemini 2.5 Flash</dd></div>
-      <div><dt>Full text</dt><dd><span class="soon">NTUST thesis repository</span> (link coming soon)</dd></div>
+      <div><dt>Built with</dt><dd>Next.js, React, Firebase Genkit, Gemini 2.5 Flash; AI-assisted coding</dd></div>
+      <div><dt>Full text</dt><dd>Available on request</dd></div>
     </dl>
   </header>
 
@@ -1648,7 +1665,7 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
   <section class="sec wrap cvpage">
     <h1 class="display">Curriculum vitae</h1>
     <div class="intro">
-      <p class="lead" style="margin:0">I hold a Master of Design from NTUST and am completing an MSc in Design for Interaction at TU Delft. I study why people do not act on what they intend to do, combining behavioral theory, controlled user studies and field research. Alongside research, I have spent over three years designing digital products with product managers and developers. I am looking for a PhD position in human–computer interaction or design research.</p>
+      <p class="lead" style="margin:0">I hold a Master of Design from NTUST and am completing an MSc in Design for Interaction at TU Delft. I study why people do not act on what they intend to do, combining behavioral theory, controlled user studies and field research. Over three years of building software products with product managers and developers have given me first-hand insight into how teams adopt and reuse tools. I am seeking a PhD position that studies human and organizational behavior around technology.</p>
       <div class="cv-actions">
         <a class="btn" href="cv/CV_Guan-Xiu_Austin_Jin.pdf" download>Download CV (PDF)</a>
         <dl class="meta">
@@ -1664,17 +1681,19 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
         <p>Funded by the Scholarship Program for Overseas Study in Arts &amp; Design (SPOSAD), Taiwan (Year 1), and the Government Scholarship to Study Abroad, Ministry of Education, Taiwan (Year 2).</p></div></li>
       <li><div class="when">Sep 2023 to Jul 2025</div><div><h3>Master of Design in Information Design<span>National Taiwan University of Science and Technology (NTUST), Taipei, Taiwan</span></h3>
         <p>Master’s thesis: <a href="#muse-explorer">MuseExplorer: An AI-Powered System to Scaffold Problem Framing for Novice Designers</a> (supervisor: Dr. Neng-Hao Yu). Best Paper Award, TAICHI 2025.</p></div></li>
-      <li><div class="when">Sep 2019 to Aug 2023</div><div><h3>Bachelor’s Degree in Design<span>National Taiwan University of Science and Technology (NTUST), Taipei, Taiwan</span></h3>
+      <li><div class="when">Sep 2019 to Aug 2023</div><div><h3>Bachelor of Design<span>National Taiwan University of Science and Technology (NTUST), Taipei, Taiwan</span></h3>
         <p>Honorary member, The Phi Tau Phi Scholastic Honor Society (top 1% of graduating students).</p></div></li>
     </ol>
 
     <h2 class="sub">Research experience</h2>
     <ol class="rows">
+      <li><div class="when">Oct 2026 to present<small>Delft, Netherlands</small></div><div><h3>Spatial Friction for Everyday Smartphone Use: A Pilot Field Study<span>Delft University of Technology, pilot study for MSc graduation project. Individual project, supervisor: Dr. Gijs Huisman</span></h3>
+        <ul><li>Designing a field study on whether spatial friction (apps gated behind NFC tags on participants’ own phones) reduces impulsive use, measured through logged phone use; preparing the ethics application.</li></ul></div></li>
       <li><div class="when">Mar to May 2026<small>Delft, Netherlands</small></div><div><h3><a href="#decentralized-mr">Decentralize Personal Computing with Mixed Reality</a><span>Delft University of Technology, research through design. Individual project, supervisor: Dr. Gijs Huisman</span></h3>
         <ul><li>Developed a framework, grounded in Self-Determination Theory, that anchors apps to physical places and uses tangible, spatial and postural friction to interrupt impulsive use.</li>
         <li>Built a mixed reality prototype (HTC VIVE Focus Vision) and observed in an exploratory study (N = 4) that participants kept their focus on the main task, with moderately high ratings for competence support and low ratings for frustration (think-aloud, METUX scale, semi-structured interviews).</li></ul></div></li>
       <li><div class="when">Jun 2023 to Jul 2025<small>Taipei, Taiwan</small></div><div><h3><a href="#muse-explorer">MuseExplorer: AI Support for Problem Framing</a><span>NTUST, master’s thesis. Individual project, supervisor: Dr. Neng-Hao Yu</span></h3>
-        <ul><li>Created MuseExplorer, a visual AI system that helps novice designers explore the problem space before jumping to solutions (Next.js, React, Firebase Genkit, Gemini 2.5 Flash; built with AI coding assistants).</li>
+        <ul><li>Created MuseExplorer, a visual AI system that helps novice designers explore the problem space before jumping to solutions (Next.js, React, Firebase Genkit, Gemini 2.5 Flash; AI-assisted coding).</li>
         <li>Grounded the design in the literature, an expert interview and classroom observation, then iterated it based on expert reviews with three UX experts.</li>
         <li>Showed in a counterbalanced within-subjects study (N = 18) that participants rated MuseExplorer higher than a chat-based LLM on 6 of 10 items, 3 of which held after Holm–Bonferroni correction (Wilcoxon signed-rank tests in JASP; thematic analysis of interviews).</li>
         <li>Won the Best Paper Award at TAICHI 2025, the annual conference of Taiwan’s national HCI association.</li></ul></div></li>
@@ -1707,7 +1726,7 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
 
     <h2 class="sub">Industry experience</h2>
     <ol class="rows">
-      <li><div class="when">Feb 2023 to now<small>Remote</small></div><div><h3>User Interface Designer<span>Self-employed</span></h3>
+      <li><div class="when">Feb 2023 to present<small>Remote</small></div><div><h3>User Interface Designer<span>Self-employed</span></h3>
         <ul><li>Launched 10+ digital products with clients and developers, including a health screening travel service, a social meetup app, an ESG and BERS reporting platform and several company websites.</li>
         <li>Built cross-platform design systems that let clients reuse components across products, promoting repeatedly requested modules into a shared library and deciding which local variants to merge.</li></ul></div></li>
       <li><div class="when">Jun to Nov 2023<small>Taoyuan, Taiwan</small></div><div><h3>UX/UI Design Intern<span>Advantech</span></h3>
@@ -1730,14 +1749,12 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
 
     <h2 class="sub">Leadership and community</h2>
     <ol class="rows">
-      <li><div class="when">2025 to 2026<small>Delft, Netherlands</small></div><div><h3>Chief of Design<span>Delft Taiwanese Student Organisation</span></h3>
-        <ul><li>Co-organized 10 events with a seven-member board, including a career talk, Taiwan Culture Night and a Lunar New Year gathering for about 50 people.</li>
-        <li>Led design for Taiwan Culture Night (about 600 guests from many countries): booth signage, vendor menus, a venue map booklet, merchandise, promotional visuals and a cultural experience booth; on the day, assigned tasks to volunteers and resolved issues as they arose.</li>
-        <li>Helped run a career talk on studying and working in the Netherlands (4 speakers, about 40 participants): facilitated a breakout discussion of about 10 people, prepared the venue and documented the event.</li>
-        <li>Guided a delegation of Shi Duo Award teachers (Taiwan’s national award for outstanding educators) on visits to TU Delft and an international primary school; introduced parts of the campus and interpreted during the school visit.</li></ul></div></li>
-      <li><div class="when">2022 to 2023<small>Taipei, Taiwan</small></div><div><h3>Secretary, Graduation Exhibition Committee<span>NTUST Department of Design</span></h3>
-        <ul><li>Coordinated between the six-person core committee, faculty advisors and teams across a 100-person organization (exhibition design, operations, visual identity, publication, public relations), balancing their competing expectations.</li>
-        <li>Compiled meeting minutes and used them to set the direction of follow-up meetings.</li></ul></div></li>
+      <li><div class="when">Oct 2025 to Sep 2026<small>Delft, Netherlands</small></div><div><h3>Chief of Design<span>Delft Taiwanese Student Organisation</span></h3>
+        <ul><li>Co-organized 10 events with a seven-member board, including a career talk on studying and working in the Netherlands (about 40 participants), where I facilitated a breakout discussion.</li>
+        <li>Led design for Taiwan Culture Night (about 600 guests), from booth signage and a venue map booklet to merchandise and a cultural experience booth; coordinated volunteers on the day.</li>
+        <li>Guided a delegation of Shi Duo Award teachers (Taiwan’s national award for outstanding educators) on visits to TU Delft and an international primary school, and interpreted during the school visit.</li></ul></div></li>
+      <li><div class="when">Jul 2022 to Jun 2023<small>Taipei, Taiwan</small></div><div><h3>Secretary, Graduation Exhibition Committee<span>NTUST Department of Design</span></h3>
+        <ul><li>Coordinated the six-person core committee, faculty advisors and teams across a 100-person organization, balancing competing expectations; compiled meeting minutes that set the direction of follow-up meetings.</li></ul></div></li>
     </ol>
 
     <h2 class="sub">Skills</h2>
@@ -1801,7 +1818,7 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
   <section class="wrap story">
     <div class="story-text">
       <h2>I enjoy bringing people together.</h2>
-      <p>From 2025 to October 2026, I was Chief of Design for the Delft Taiwanese Student Organisation, where a seven-member board and I co-organized ten events. They ranged from a Lunar New Year gathering for about 50 people to a career talk on studying and working in the Netherlands, where I helped set up the venue and guided one of the small-group discussions.</p>
+      <p>From October 2025 to September 2026, I was Chief of Design for the Delft Taiwanese Student Organisation, where a seven-member board and I co-organized ten events. They ranged from a Lunar New Year gathering for about 50 people to a career talk on studying and working in the Netherlands, where I helped set up the venue and guided one of the small-group discussions.</p>
       <p>For Taiwan Culture Night, which drew about 600 guests from many countries, I was responsible for the design, from booth signage and a venue map booklet to merchandise. On the day, I worked with the volunteers and dealt with issues as they came up. I also showed a delegation of Shi Duo Award teachers around TU Delft and interpreted during their visit to an international primary school.</p>
       <p>Back at NTUST, as secretary of the Department of Design graduation exhibition committee, I helped coordinate between the core committee, faculty advisors and the teams preparing the exhibition, and kept the minutes we used to plan each next meeting.</p>
     </div>
@@ -1843,32 +1860,32 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
     <div class="hg-text">
       <h1 class="p-title"><img src="img/h-logo.jpg" alt="hydro Glide" style="height:clamp(40px,4.4vw,58px)" width="700" height="145" decoding="async" loading="lazy"></h1>
       <p class="p-tag">A desirable and reusable marathon cup solution</p>
-      <p>Hydro Glide is a Environmental friendly silicon cups concept, aiming to reduce environment impact from marathons with the optimal runner experience and long service life compared to current disposable cups solutions.</p>
+      <p>hydro Glide is an environmentally friendly silicone cup concept that aims to reduce the environmental impact of marathons, offering a better runner experience and a longer service life than current disposable cup solutions.</p>
       <div class="two">
-        <div><h4>The Challenge</h4><p>Marathons significantly impact the environment because of the large number of one-time-use paper cups consumed. However, the alternatives weren’t well accepted worldwide.</p></div>
-        <div><h4>The Outcome</h4><p>An eco-friendly cup alternative attract users with better grab and drink experience compared to paper cups and competitors.</p></div>
+        <div><h4>The Challenge</h4><p>Marathons significantly impact the environment because of the large number of one-time-use paper cups consumed. However, existing alternatives haven’t been widely accepted.</p></div>
+        <div><h4>The Outcome</h4><p>An eco-friendly cup alternative that attracts users with a better grab-and-drink experience than paper cups and competing products.</p></div>
       </div>
     </div>
     <figure class="hg-cup"><img src="img/h-cup.jpg" alt="Two blue silicone cups; the upper one has its lid flipped open" width="1200" height="1426" decoding="async" loading="lazy"></figure>
   </header>
   <div class="wrap">
     <dl class="strip" style="--cols:1.5fr 1fr 1fr 3fr;margin-top:0;border-top:0">
-      <div><dt>Recognition</dt><dd><img class="badges" src="img/h-moe.jpg" alt="MOE Scholarship Program for Overseas Study in Arts and Design, Product Design" style="height:30px" width="310" height="95" decoding="async" loading="lazy">Holding 4th place among 30 projects in the 8-day SPOSAD scholarship competition</dd></div>
-      <div><dt>Duration</dt><dd>22 July, 2024 - 29 July, 2024</dd></div>
+      <div><dt>Recognition</dt><dd><img class="badges" src="img/h-moe.jpg" alt="MOE Scholarship Program for Overseas Study in Arts and Design, Product Design" style="height:30px" width="310" height="95" decoding="async" loading="lazy">4th place among 30 projects in the 8-day SPOSAD scholarship competition</dd></div>
+      <div><dt>Duration</dt><dd>22 to 29 July 2024</dd></div>
       <div><dt>Project Type</dt><dd>Individual Design Challenge</dd></div>
-      <div><dt>Description</dt><dd>A rapid design challenge project seeking opportunity to make sport events more environmentally friendly. It’s a solo project from problem definition to final design results. The project was conducted in a SPOSAD workshop, reviewed by professors from design schools worldwide including TU/d, TU/e, RMIT, Royal College of Art, Weißensee Kunsthochschule Berlin, Chiba University, and Musashino Art University.</dd></div>
+      <div><dt>Description</dt><dd>A rapid design challenge seeking opportunities to make sports events more environmentally friendly. It was a solo project, from problem definition to final design. The project was conducted in a SPOSAD workshop and reviewed by professors from design schools worldwide, including TU Delft, TU Eindhoven, RMIT, Royal College of Art, Weißensee Kunsthochschule Berlin, Chiba University, and Musashino Art University.</dd></div>
     </dl>
   </div>
 
   <section class="wrap overview">
     <h2 class="h2">Project Process</h2>
-    <p>To ensure 3 key criteria during the project: 1. it's a problem remain unsolved, 2. it's a problem worth solving. Due to the time limitation (8 Days), I chose a literature research approach combined with rapid prototyping to gather feedbacks.</p>
+    <p>Throughout the project, I made sure the problem met two key criteria: 1. it remains unsolved, and 2. it is worth solving. Due to the time limit (8 days), I chose a literature research approach combined with rapid prototyping to gather feedback.</p>
     <ol class="process">
-      <li><h4>Research &amp; Key insight</h4><p>Identify unsolved issues, retrieve evidence that it's a problem worth-solving.</p></li>
-      <li><h4>Competition &amp; Gap Analysis</h4><p>Analyzing current solution and seek for opportunities for better solutions.</p></li>
-      <li><h4>Concept Prototype</h4><p>Initial concept prototyping and seeking for feedbacks.</p></li>
-      <li><h4>Design Critique &amp; Iterations</h4><p>Gain feedbacks from reviewer and peers.</p></li>
-      <li><h4>Concept Proposal</h4><p>Propose the concept with physical prototype and hi-fi rendering.</p></li>
+      <li><h4>Research &amp; Key insight</h4><p>Identify unsolved issues and find evidence that the problem is worth solving.</p></li>
+      <li><h4>Competition &amp; Gap Analysis</h4><p>Analyze current solutions and look for opportunities to improve on them.</p></li>
+      <li><h4>Concept Prototype</h4><p>Initial concept prototyping and gathering feedback.</p></li>
+      <li><h4>Design Critique &amp; Iterations</h4><p>Gather feedback from reviewers and peers.</p></li>
+      <li><h4>Concept Proposal</h4><p>Propose the concept with a physical prototype and hi-fi renderings.</p></li>
     </ol>
   </section>
 
@@ -1887,12 +1904,12 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
       <div class="row">
         <div class="block">
           <span class="kicker">Motivation</span>
-          <h2 class="h2">The problem with one-time paper cups</h2>
+          <h2 class="h2">The problem with single-use paper cups</h2>
           <p>Marathon events generate substantial waste, particularly through paper cups, many of which are non-recyclable.</p>
         </div>
         <div class="cards one-up">
-          <div class="card blush"><h4>High Environmental Impacts</h4><p class="small mute">Energy consumption during production and recycling.</p><p class="fig"><b>2.3 Million</b> Paper cups disposed a year for all races in the U.S.</p></div>
-          <div class="card blush"><h4>Low Rate of Recycling</h4><p class="small mute">Paper cups contains plastic films that prevents them from being recycled</p><p class="fig"><b>Less than 1 in 400</b> paper cups is currently recycled in the UK [1]</p></div>
+          <div class="card blush"><h4>High Environmental Impacts</h4><p class="small mute">Energy consumption during production and recycling.</p><p class="fig"><b>2.3 million</b> paper cups thrown away each year across all races in the U.S.</p></div>
+          <div class="card blush"><h4>Low Rate of Recycling</h4><p class="small mute">Paper cups contain plastic films that prevent them from being recycled</p><p class="fig"><b>Less than 1 in 400</b> paper cups is currently recycled in the UK [1]</p></div>
         </div>
       </div>
 
@@ -1900,11 +1917,11 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
         <div class="row">
           <div class="block">
             <span class="kicker">Project Background</span>
-            <h2 class="h2">The unsolved but worth solving problem</h2>
-            <p>To address this, alternative solutions such as biodegradable cups and reusable containers had been explored. However, the solutions weren’t well accepted worldwide.</p>
+            <h2 class="h2">An unsolved problem worth solving</h2>
+            <p>To address this, alternative solutions such as biodegradable cups and reusable containers have been explored. However, these solutions haven’t been widely accepted.</p>
           </div>
           <div class="cards one-up">
-            <div class="card"><h4>Urgent for a sustainable future</h4><p>Marathons significantly impact the environment because of the large resource consumption.</p></div>
+            <div class="card"><h4>Urgent for a sustainable future</h4><p>Marathons significantly impact the environment because of their large resource consumption.</p></div>
             <div class="card"><h4>Valuable business, constantly growing events</h4><p>The marathon market shows strong demand and revenue potential, with a 22% increase in finishers from 1990 to 2010 [2] and rising participation across all ages since 1974 [3].</p></div>
           </div>
         </div>
@@ -1918,8 +1935,8 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
       <div class="row">
         <div class="block">
           <span class="kicker">Stakeholder Analysis</span>
-          <h2 class="h2">Analyze key stakeholders value</h2>
-          <p>Through mapping stakeholders and their value needs based on prior research, I identified the key influence points within the problem space.</p>
+          <h2 class="h2">Analyzing key stakeholders’ values</h2>
+          <p>By mapping stakeholders and their value needs based on prior research, I identified the key influence points within the problem space.</p>
           <p class="small" style="color:var(--kick);font-style:italic">Waśkowski, Zygmunt. (2015). Collaboration with Stakeholders in Sports Business Industry, Strategies of Marathons Organizers.</p>
         </div>
         <figure><button type="button" class="zoom"><img src="img/h-stake.jpg" alt="Stakeholders plotted by power and level of interest. Runners, who value safety and race experience, sit highest on both. Local government values positive impact to the city, event organizers want to attract runners, sponsors want brand visibility and positive association, volunteers want clear instructions and a positive experience." width="1495" height="900" decoding="async" loading="lazy"></button></figure>
@@ -1929,11 +1946,11 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
         <div class="block">
           <span class="kicker">Target runners</span>
           <h2 class="h2">Runners value race experience</h2>
-          <p><b>Over 60%</b> runners use cups provided on site due do it’s <b>convenience.</b> Since bringing their own bottles cause extra burden and change their running pace.</p>
+          <p><b>Over 60%</b> of runners use the cups provided on site because of their <b>convenience</b>, since bringing their own bottles adds an extra burden and changes their running pace.</p>
         </div>
         <div class="cards one-up">
           <div class="card mint"><h4>Convenient</h4><p class="small mute">Grab, drink, toss away</p></div>
-          <div class="card blush"><h4>Even though paper cups have usability issues</h4><p class="small" style="color:#e2808c">choking, spilling, push cups off the table</p></div>
+          <div class="card blush"><h4>Even though paper cups have usability issues</h4><p class="small" style="color:#e2808c">choking, spilling, knocking cups off the table</p></div>
         </div>
       </div>
     </div>
@@ -1948,9 +1965,9 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
       <p>The alternative solution <b>must be appealing to runners</b> to be <b>viable for organizers</b>. However, current options haven’t offered solutions that are more attractive than paper cups in terms of the running experience.</p>
       <h3 class="minor">Existing Solutions &amp; Experience Drawbacks</h3>
       <div class="cards three-up">
-        <div class="card"><h4>Provide reusable rubber cups</h4><ul class="pc"><li class="bad"><svg><use href="#i-bad"/></svg>Harder to drink from compared to paper cups</li><li class="bad"><svg><use href="#i-bad"/></svg>Runners step and slide on them</li></ul></div>
+        <div class="card"><h4>Reusable rubber cups</h4><ul class="pc"><li class="bad"><svg><use href="#i-bad"/></svg>Harder to drink from than paper cups</li><li class="bad"><svg><use href="#i-bad"/></svg>Runners step and slide on them</li></ul></div>
         <div class="card"><h4>Edible Water Ball</h4><ul class="pc"><li class="bad"><svg><use href="#i-bad"/></svg>Hygiene concerns</li></ul></div>
-        <div class="card"><h4>Running with collapsible cups</h4><ul class="pc"><li class="bad"><svg><use href="#i-bad"/></svg>Require slowing down for refill</li></ul></div>
+        <div class="card"><h4>Running with collapsible cups</h4><ul class="pc"><li class="bad"><svg><use href="#i-bad"/></svg>Require slowing down to refill</li></ul></div>
       </div>
     </div>
   </div></section>
@@ -1960,8 +1977,8 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
     <header class="stage-head"><p>Stage 3 of 5</p><h2>Concept Prototype</h2></header>
     <div class="block">
       <div class="callout">
-        <span class="kicker">Design Goal: Motivates users to be environmentally friendly with <b style="color:inherit">better experience</b>.</span>
-        <p class="big">How might we provide <b>better running experience</b> than paper cups while being <b>environmental friendlier</b> than existing solutions?</p>
+        <span class="kicker">Design Goal: Motivate users to be environmentally friendly with a <b style="color:inherit">better experience</b>.</span>
+        <p class="big">How might we provide a <b>better running experience</b> than paper cups while being <b>more environmentally friendly</b> than existing solutions?</p>
       </div>
       <figure class="wide"><button type="button" class="zoom"><img src="img/h-explore.jpg" alt="Hand sketches of cup shapes, 3D models of a cup with a folding lid, and a first shelf model" width="1320" height="333" decoding="async" loading="lazy"></button><figcaption>Initial concept exploration</figcaption></figure>
     </div>
@@ -1971,7 +1988,7 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
   <section class="stage" id="h5" style="padding-bottom:0"><div class="wrap">
     <header class="stage-head"><p>Stage 5 of 5</p><h2>Concept Proposal</h2></header>
   </div>
-    <figure class="poster"><button type="button" class="zoom"><img src="img/h-proposal.jpg" style="border-radius:0" alt="Concept proposal poster on a night road. Hydro Cups: environmental friendly silicon cups with the optimal runner experience. Safe and long service life: saves energy and reduces CO2 emission 9 times greater than the impacts of production and recycling. Easy to grab and drink from: say goodbye to choking or spilling, say hi to foldable lid. Glide Shelves: easily grab and run, supply slide, modular design. A table of stacked shelves filled with cups stands at the roadside." width="1800" height="915" decoding="async" loading="lazy"></button></figure>
+    <figure class="poster"><button type="button" class="zoom"><img src="img/h-proposal.jpg" style="border-radius:0" alt="Concept proposal poster on a night road. Hydro Cups: environmentally friendly silicone cups with a better runner experience. Safe and long service life: saves energy and reduces CO2 emission 9 times greater than the impacts of production and recycling. Easy to grab and drink from: say goodbye to choking or spilling, say hi to foldable lid. Glide Shelves: easily grab and run, supply slide, modular design. A table of stacked shelves filled with cups stands at the roadside." width="1800" height="915" decoding="async" loading="lazy"></button></figure>
   </section>
 
   <section class="stage" style="border-top:0"><div class="wrap">
@@ -1979,8 +1996,8 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
       <div class="row">
         <div class="block">
           <span class="kicker">Runners’ Journey</span>
-          <h2 class="h2">Similar but better experience to paper cups</h2>
-          <p>To lower the switch barrier and create motivation for event organizers to switch, I build a user journey similar to paper cups but with better grab and drink experience.</p>
+          <h2 class="h2">Similar to paper cups, but a better experience</h2>
+          <p>To lower the barrier to switching and motivate event organizers to switch, I built a user journey similar to that of paper cups but with a better grab-and-drink experience.</p>
         </div>
         <figure><button type="button" class="zoom"><img src="img/h-journey.jpg" alt="Runner journey: at the water station, 1 enter and grab, 2 drink, 3 toss to designated area; run with no burden for a mile; at the next station, 4 enter and grab" width="1450" height="390" decoding="async" loading="lazy"></button></figure>
       </div>
@@ -1995,8 +2012,8 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
       <div class="row" style="align-items:center">
         <div class="block">
           <span class="kicker">Value Exchange Map</span>
-          <h2 class="h2">Build a feasible business</h2>
-          <p>To make to concept desirable by different key stakeholders, I designed a value exchange system to make the product commercially viable.</p>
+          <h2 class="h2">Building a feasible business</h2>
+          <p>To make the concept desirable to different key stakeholders, I designed a value exchange system to make the product commercially viable.</p>
         </div>
         <figure><button type="button" class="zoom"><img src="img/h-value.jpg" alt="Value exchange map. hydro Glide gives sponsors a logo on cups and positive association in return for sponsor funds, and gives event organizers a hydration alternative in return for a service fee. Organizers give runners a great racing experience while being environmentally friendly in return for registration fees. Volunteers get a good supply experience." width="1480" height="609" decoding="async" loading="lazy"></button></figure>
       </div>
@@ -2004,12 +2021,12 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
   </div></section>
 
   <section class="stage"><div class="wrap">
-    <header class="stage-head warm"><p>Project Reflection</p><h2>Rapidly identifying gaps and crafting solution in 8 days</h2></header>
+    <header class="stage-head warm"><p>Project Reflection</p><h2>Rapidly identifying gaps and crafting a solution in 8 days</h2></header>
     <div class="row">
       <div class="block">
-        <p>In an intensely limited timeframe, I engaged in strategic design to pinpoint unresolved issues, analyze existing solution gaps, and develop key solution.</p>
-        <p>This project taught me that environmental sustainability involves intricate trade-offs; no solution is universally superior, but rather, it requires balancing multiple dimensions.</p>
-        <p>In addition, I had the opportunity to discuss with distinguished professors, learning about diverse design philosophies from various countries. Furthermore, I exchanged ideas with 30 of Taiwan's top design students, which enriched my understanding and broadened my perspective on design challenges.</p>
+        <p>Within a very limited timeframe, I used strategic design to pinpoint unresolved issues, analyze gaps in existing solutions, and develop a key solution.</p>
+        <p>This project taught me that environmental sustainability involves intricate trade-offs; no solution is universally superior; each requires balancing multiple dimensions.</p>
+        <p>In addition, I had the opportunity to talk with distinguished professors, learning about diverse design philosophies from various countries. Furthermore, I exchanged ideas with 30 design students selected from across Taiwan, which enriched my understanding and broadened my perspective on design challenges.</p>
       </div>
       <figure><img src="img/h-workshop.jpg" alt="Group photo of the workshop participants" width="595" height="334" decoding="async" loading="lazy"><figcaption>Amazing people I met during the workshop</figcaption></figure>
     </div>
