@@ -1,9 +1,26 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-page="home" data-root="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- page-meta:start -->
 <title>Austin Jin Portfolio</title>
+<meta name="description" content="Researcher in HCI and behavioral design, studying why people do not act on what they intend to do.">
+<meta name="author" content="Guan-Xiu (Austin) Jin">
+<link rel="canonical" href="https://guanxiujin.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Austin Jin Portfolio">
+<meta property="og:title" content="Austin Jin Portfolio">
+<meta property="og:description" content="Researcher in HCI and behavioral design, studying why people do not act on what they intend to do.">
+<meta property="og:url" content="https://guanxiujin.github.io/">
+<meta property="og:image" content="https://guanxiujin.github.io/og/home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Austin Jin Portfolio">
+<meta name="twitter:description" content="Researcher in HCI and behavioral design, studying why people do not act on what they intend to do.">
+<meta name="twitter:image" content="https://guanxiujin.github.io/og/home.jpg">
+<!-- page-meta:end -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Noto+Sans+TC:wght@300;400&family=Nunito+Sans:ital,opsz,wght@0,6..12,300..700;1,6..12,300..700&display=swap" rel="stylesheet">
@@ -473,12 +490,12 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
 
 <header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="#home">Jin’s Portfolio<span> 2026</span></a>
+    <a class="brand" href="./" data-link="home">Jin’s Portfolio<span> 2026</span></a>
     <nav class="top-nav" id="homeNav" aria-label="Sections">
       <button type="button" data-goto="research">Research</button>
       <button type="button" data-goto="work">Work</button>
-      <a href="#cv" data-nav="cv">CV</a>
-      <a href="#about" data-nav="about">About me</a>
+      <a href="cv/" data-link="cv" data-nav="cv">CV</a>
+      <a href="about/" data-link="about" data-nav="about">About me</a>
     </nav>
     <span class="top-mid" id="topMid" hidden></span>
     <span class="top-count" id="topCount"></span>
@@ -523,7 +540,7 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
         <dt>Seeking</dt><dd>A PhD position on human and organizational behavior around technology</dd>
         <dt>Based in</dt><dd>Delft, the Netherlands</dd>
         <dt>Contact</dt><dd><a href="mailto:jin.austin@gmail.com">jin.austin@gmail.com</a></dd>
-        <dt>CV</dt><dd><a href="#cv">View CV</a> or <a href="cv/CV_Guan-Xiu_Austin_Jin.pdf" download>download PDF</a></dd>
+        <dt>CV</dt><dd><a href="cv/" data-link="cv">View CV</a> or <a href="cv/CV_Guan-Xiu_Austin_Jin.pdf" download>download PDF</a></dd>
       </dl>
     </div>
   </section>
@@ -534,10 +551,10 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
       <li>
         <div class="when">Jun 2023 to Jul 2025<small>NTUST</small></div>
         <div>
-          <h3><a href="#muse-explorer">MuseExplorer: An AI-Powered System to Scaffold Problem Framing for Novice Designers</a><span>Master’s thesis, supervised by Dr. Neng-Hao Yu. Best Paper Award, TAICHI 2025</span></h3>
+          <h3><a href="muse-explorer/" data-link="muse-explorer">MuseExplorer: An AI-Powered System to Scaffold Problem Framing for Novice Designers</a><span>Master’s thesis, supervised by Dr. Neng-Hao Yu. Best Paper Award, TAICHI 2025</span></h3>
           <p>A visual AI system that helps novice designers explore the problem space before jumping to solutions, compared with a chat-based LLM in a counterbalanced within-subjects study (N = 18).</p>
         </div>
-        <a href="#muse-explorer" tabindex="-1" aria-hidden="true"><img src="img/home-muse.jpg" alt="" width="900" height="600" decoding="async"></a>
+        <a href="muse-explorer/" data-link="muse-explorer" tabindex="-1" aria-hidden="true"><img src="img/home-muse.jpg" alt="" width="900" height="600" decoding="async"></a>
       </li>
       <li>
         <div class="when">Oct 2026 to present<small>TU Delft</small></div>
@@ -550,26 +567,26 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
       <li>
         <div class="when">Mar to May 2026<small>TU Delft</small></div>
         <div>
-          <h3><a href="#decentralized-mr">Decentralize Personal Computing with Mixed Reality</a><span>Research through design, individual project, supervised by Dr. Gijs Huisman</span></h3>
+          <h3><a href="decentralized-mr/" data-link="decentralized-mr">Decentralize Personal Computing with Mixed Reality</a><span>Research through design, individual project, supervised by Dr. Gijs Huisman</span></h3>
           <p>A framework, grounded in Self-Determination Theory, that anchors apps to physical places and uses tangible, spatial and postural friction to interrupt impulsive use, explored with a mixed reality prototype in an exploratory study (N = 4).</p>
         </div>
-        <a href="#decentralized-mr" tabindex="-1" aria-hidden="true"><img src="img/home-amr.jpg" alt="" width="900" height="600" decoding="async"></a>
+        <a href="decentralized-mr/" data-link="decentralized-mr" tabindex="-1" aria-hidden="true"><img src="img/home-amr.jpg" alt="" width="900" height="600" decoding="async"></a>
       </li>
       <li>
         <div class="when">Jul 2022 to Apr 2023<small>NTUST</small></div>
         <div>
-          <h3><a href="#bring-back-the-lights">Bring Back The Lights: Behavioral Intervention Design</a><span>Bachelor’s final project, team of two with Janet Chen</span></h3>
+          <h3><a href="bring-back-the-lights/" data-link="bring-back-the-lights">Bring Back The Lights: Behavioral Intervention Design</a><span>Bachelor’s final project, team of two with Janet Chen</span></h3>
           <p>Uncovered an intention–action gap behind problematic smartphone use (14 observations, 48-response survey, 9 interviews) and turned it into tangible interventions, shown to 8,000+ exhibition visitors.</p>
         </div>
-        <a href="#bring-back-the-lights" tabindex="-1" aria-hidden="true"><img src="img/home-bbtl.jpg" alt="" width="1100" height="601" decoding="async"></a>
+        <a href="bring-back-the-lights/" data-link="bring-back-the-lights" tabindex="-1" aria-hidden="true"><img src="img/home-bbtl.jpg" alt="" width="1100" height="601" decoding="async"></a>
       </li>
       <li>
         <div class="when">Sep 2021 to Jan 2022<small>CTBC Bank</small></div>
         <div>
-          <h3><a href="#ctbc-hr-system">Supporting Adoption of a New HR System at CTBC Bank</a><span>Service design project with an industry client, team lead of four</span></h3>
+          <h3><a href="ctbc-hr-system/" data-link="ctbc-hr-system">Supporting Adoption of a New HR System at CTBC Bank</a><span>Service design project with an industry client, team lead of four</span></h3>
           <p>A 14-week project on how employees in Taiwan and overseas branches could adopt a new global HR system. Twelve staff interviews across six teams showed that adoption depended less on the system than on reward rules, ownership of training and control of shared tutorial content.</p>
         </div>
-        <a href="#ctbc-hr-system" tabindex="-1" aria-hidden="true"><img src="img/home-ctbc.jpg" alt="" width="700" height="467" decoding="async"></a>
+        <a href="ctbc-hr-system/" data-link="ctbc-hr-system" tabindex="-1" aria-hidden="true"><img src="img/home-ctbc.jpg" alt="" width="700" height="467" decoding="async"></a>
       </li>
     </ol>
   </section>
@@ -577,19 +594,19 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
   <section class="sec wrap" id="work" style="padding-top:0">
     <h2 class="display">Selected work</h2>
     <div class="works">
-      <a class="work" href="#bring-back-the-lights">
+      <a class="work" href="bring-back-the-lights/" data-link="bring-back-the-lights">
         <div class="ph"><img src="img/home-bbtl.jpg" alt="A hand sliding a phone into the Light Ripple device on a wooden table" width="1100" height="601" decoding="async"></div>
         <h3>Bring Back The Lights</h3>
         <div class="type">UX Research / Product &amp; Service Design</div>
         <p>Tangible devices that nudge people away from problematic phone use, built on an intervention design process from behavioral science.</p>
       </a>
-      <a class="work" href="#cold-chain">
+      <a class="work" href="cold-chain/" data-link="cold-chain">
         <div class="ph"><img src="img/home-cc.jpg" alt="Screens of the cold chain monitoring platform on a desktop monitor" width="1400" height="765" decoding="async"></div>
         <h3>Cold Chain Management</h3>
         <div class="type">B2B UX Research / SaaS Product Design</div>
         <p>Hypothesis-driven research with hospital staff at Advantech, turned into an anomaly alert and handling system for medical storage.</p>
       </a>
-      <a class="work" href="#hydro-glide">
+      <a class="work" href="hydro-glide/" data-link="hydro-glide">
         <div class="ph"><img src="img/home-hg.jpg" alt="Two blue reusable silicone cups with a folding lid" width="623" height="692" decoding="async"></div>
         <h3>hydro Glide</h3>
         <div class="type">Product Design</div>
@@ -622,8 +639,8 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
 
   <footer class="wrap site-foot">
     <p><b>Guan-Xiu (Austin) Jin</b><br>Delft, the Netherlands</p>
-    <p><a href="mailto:jin.austin@gmail.com">jin.austin@gmail.com</a><br><a href="#cv">Curriculum vitae</a> <span class="mute">or</span> <a href="cv/CV_Guan-Xiu_Austin_Jin.pdf" download>download PDF</a></p>
-    <p><a href="#about">About me</a></p>
+    <p><a href="mailto:jin.austin@gmail.com">jin.austin@gmail.com</a><br><a href="cv/" data-link="cv">Curriculum vitae</a> <span class="mute">or</span> <a href="cv/CV_Guan-Xiu_Austin_Jin.pdf" download>download PDF</a></p>
+    <p><a href="about/" data-link="about">About me</a></p>
   </footer>
 </main>
 
@@ -1032,8 +1049,8 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
   </div></section>
 
   <footer class="wrap"><div class="p-next">
-    <a href="#home">Back to all work</a>
-    <a href="#cold-chain">Next project <b>Cold Chain Management SaaS</b></a>
+    <a href="./" data-link="home">Back to all work</a>
+    <a href="cold-chain/" data-link="cold-chain">Next project <b>Cold Chain Management SaaS</b></a>
   </div></footer>
 </article>
 
@@ -1285,8 +1302,8 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
   </div></section>
 
   <footer class="wrap"><div class="p-next">
-    <a href="#bring-back-the-lights">Previous project <b>Bring Back The Lights</b></a>
-    <a href="#hydro-glide">Next project <b>hydro Glide</b></a>
+    <a href="bring-back-the-lights/" data-link="bring-back-the-lights">Previous project <b>Bring Back The Lights</b></a>
+    <a href="hydro-glide/" data-link="hydro-glide">Next project <b>hydro Glide</b></a>
   </div></footer>
 </article>
 
@@ -1459,8 +1476,8 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
   </div></div></section>
 
   <footer class="wrap"><div class="p-next">
-    <a href="#muse-explorer">Previous research <b>MuseExplorer</b></a>
-    <a href="#ctbc-hr-system">Next research <b>Supporting Adoption of a New HR System</b></a>
+    <a href="muse-explorer/" data-link="muse-explorer">Previous research <b>MuseExplorer</b></a>
+    <a href="ctbc-hr-system/" data-link="ctbc-hr-system">Next research <b>Supporting Adoption of a New HR System</b></a>
   </div></footer>
 </article>
 
@@ -1654,8 +1671,8 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
   </div></div></section>
 
   <footer class="wrap"><div class="p-next">
-    <a href="#home">Back to home</a>
-    <a href="#decentralized-mr">Next research <b>Decentralize Personal Computing with Mixed Reality</b></a>
+    <a href="./" data-link="home">Back to home</a>
+    <a href="decentralized-mr/" data-link="decentralized-mr">Next research <b>Decentralize Personal Computing with Mixed Reality</b></a>
   </div></footer>
 </article>
 
@@ -1732,8 +1749,8 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
   </div></div></section>
 
   <footer class="wrap"><div class="p-next">
-    <a href="#decentralized-mr">Previous research <b>Decentralize Personal Computing with Mixed Reality</b></a>
-    <a href="#home">Back to home</a>
+    <a href="decentralized-mr/" data-link="decentralized-mr">Previous research <b>Decentralize Personal Computing with Mixed Reality</b></a>
+    <a href="./" data-link="home">Back to home</a>
   </div></footer>
 </article>
 
@@ -1759,7 +1776,7 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
       <li><div class="when">2025 to 2027<small>expected</small></div><div><h3>MSc Design for Interaction<span>Delft University of Technology, Delft, Netherlands</span></h3>
         <p>Funded by the Scholarship Program for Overseas Study in Arts &amp; Design (SPOSAD), Taiwan (Year 1), and the Government Scholarship to Study Abroad, Ministry of Education, Taiwan (Year 2).</p></div></li>
       <li><div class="when">Sep 2023 to Jul 2025</div><div><h3>Master of Design in Information Design<span>National Taiwan University of Science and Technology (NTUST), Taipei, Taiwan</span></h3>
-        <p>Master’s thesis: <a href="#muse-explorer">MuseExplorer: An AI-Powered System to Scaffold Problem Framing for Novice Designers</a> (supervisor: Dr. Neng-Hao Yu). Best Paper Award, TAICHI 2025.</p></div></li>
+        <p>Master’s thesis: <a href="muse-explorer/" data-link="muse-explorer">MuseExplorer: An AI-Powered System to Scaffold Problem Framing for Novice Designers</a> (supervisor: Dr. Neng-Hao Yu). Best Paper Award, TAICHI 2025.</p></div></li>
       <li><div class="when">Sep 2019 to Aug 2023</div><div><h3>Bachelor of Design<span>National Taiwan University of Science and Technology (NTUST), Taipei, Taiwan</span></h3>
         <p>Honorary member, The Phi Tau Phi Scholastic Honor Society (top 1% of graduating students).</p></div></li>
     </ol>
@@ -1768,20 +1785,20 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
     <ol class="rows">
       <li><div class="when">Oct 2026 to present<small>Delft, Netherlands</small></div><div><h3>Spatial Friction for Everyday Smartphone Use: A Pilot Field Study<span>Delft University of Technology, pilot study for MSc graduation project. Individual project, supervisor: Dr. Gijs Huisman</span></h3>
         <ul><li>Designing a field study on whether spatial friction (apps gated behind NFC tags on participants’ own phones) reduces impulsive use, measured through logged phone use; preparing the ethics application.</li></ul></div></li>
-      <li><div class="when">Mar to May 2026<small>Delft, Netherlands</small></div><div><h3><a href="#decentralized-mr">Decentralize Personal Computing with Mixed Reality</a><span>Delft University of Technology, research through design. Individual project, supervisor: Dr. Gijs Huisman</span></h3>
+      <li><div class="when">Mar to May 2026<small>Delft, Netherlands</small></div><div><h3><a href="decentralized-mr/" data-link="decentralized-mr">Decentralize Personal Computing with Mixed Reality</a><span>Delft University of Technology, research through design. Individual project, supervisor: Dr. Gijs Huisman</span></h3>
         <ul><li>Developed a framework, grounded in Self-Determination Theory, that anchors apps to physical places and uses tangible, spatial and postural friction to interrupt impulsive use.</li>
         <li>Built a mixed reality prototype (HTC VIVE Focus Vision) and observed in an exploratory study (N = 4) that participants kept their focus on the main task, with moderately high ratings for competence support and low ratings for frustration (think-aloud, METUX scale, semi-structured interviews).</li></ul></div></li>
-      <li><div class="when">Jun 2023 to Jul 2025<small>Taipei, Taiwan</small></div><div><h3><a href="#muse-explorer">MuseExplorer: AI Support for Problem Framing</a><span>NTUST, master’s thesis. Individual project, supervisor: Dr. Neng-Hao Yu</span></h3>
+      <li><div class="when">Jun 2023 to Jul 2025<small>Taipei, Taiwan</small></div><div><h3><a href="muse-explorer/" data-link="muse-explorer">MuseExplorer: AI Support for Problem Framing</a><span>NTUST, master’s thesis. Individual project, supervisor: Dr. Neng-Hao Yu</span></h3>
         <ul><li>Created MuseExplorer, a visual AI system that helps novice designers explore the problem space before jumping to solutions (Next.js, React, Firebase Genkit, Gemini 2.5 Flash; AI-assisted coding).</li>
         <li>Grounded the design in the literature, an expert interview and classroom observation, then iterated it based on expert reviews with three UX experts.</li>
         <li>Showed in a counterbalanced within-subjects study (N = 18) that participants rated MuseExplorer higher than a chat-based LLM on 6 of 10 items, 3 of which held after Holm–Bonferroni correction (Wilcoxon signed-rank tests in JASP; thematic analysis of interviews).</li>
         <li>Won the Best Paper Award at TAICHI 2025, the annual conference of Taiwan’s national HCI association.</li></ul></div></li>
-      <li><div class="when">Jul 2022 to Apr 2023<small>Taipei, Taiwan</small></div><div><h3><a href="#bring-back-the-lights">Bring Back The Lights: Behavioral Intervention Design</a><span>NTUST, bachelor’s final project. Team of two, with Janet Chen. My role: led behavioral research, visual design and Arduino prototyping</span></h3>
+      <li><div class="when">Jul 2022 to Apr 2023<small>Taipei, Taiwan</small></div><div><h3><a href="bring-back-the-lights/" data-link="bring-back-the-lights">Bring Back The Lights: Behavioral Intervention Design</a><span>NTUST, bachelor’s final project. Team of two, with Janet Chen. My role: led behavioral research, visual design and Arduino prototyping</span></h3>
         <ul><li>Uncovered an intention–action gap behind problematic smartphone use: 62% of observed participants knew their use was a problem but had not changed it (14 observations, 48-response survey, 9 interviews, 150+ coded excerpts).</li>
         <li>Turned behavioral analysis (CREATE Action Funnel) into interventions that remove cues, add friction and reward focus, tested over three prototype rounds, from NFC cards with a companion app and guidebooks to interactive Arduino devices.</li>
         <li>Showcased at a design exhibition with 8,000+ visitors, where the concept received an NPS above 70; two companies discussed producing one of the devices.</li>
         <li>Won Best Project of the Year 2023 (NTUST Department of Design) and was shortlisted for the iF Student Design Award 2023 (top 300).</li></ul></div></li>
-      <li><div class="when">Sep 2021 to Jan 2022<small>Taipei, Taiwan</small></div><div><h3><a href="#ctbc-hr-system">Supporting Adoption of a New HR System at CTBC Bank</a><span>CTBC Bank, service design project with an industry client. Team lead, team of four. My role: design decisions, planning, user research and ideation, pop-up exhibition and client presentation</span></h3>
+      <li><div class="when">Sep 2021 to Jan 2022<small>Taipei, Taiwan</small></div><div><h3><a href="ctbc-hr-system/" data-link="ctbc-hr-system">Supporting Adoption of a New HR System at CTBC Bank</a><span>CTBC Bank, service design project with an industry client. Team lead, team of four. My role: design decisions, planning, user research and ideation, pop-up exhibition and client presentation</span></h3>
         <ul><li>Led a 14-week project on how CTBC Bank could help employees in Taiwan and overseas branches adopt a new global HR system.</li>
         <li>Interviewed a sales specialist in Taiwan and a senior HR manager in the Philippines, as part of 12 staff interviews across six teams; ran a co-creation session with employees and tested the concept in a pop-up exhibition for staff.</li>
         <li>Revealed that adoption depended less on the system than on reward rules, ownership of training and control of shared tutorial content; redesigned the concept within four days of staff feedback.</li></ul></div></li>
@@ -1809,7 +1826,7 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
         <ul><li>Launched 10+ digital products with clients and developers, including a health screening travel service, a social meetup app, an ESG and BERS reporting platform and several company websites.</li>
         <li>Built cross-platform design systems that let clients reuse components across products, promoting repeatedly requested modules into a shared library and deciding which local variants to merge.</li></ul></div></li>
       <li><div class="when">Jun to Nov 2023<small>Taoyuan, Taiwan</small></div><div><h3>UX/UI Design Intern<span>Advantech</span></h3>
-        <ul><li>Led user research in a three-person team for a <a href="#cold-chain">cold-chain SaaS platform</a> for hospitals and clinics; tested the product manager’s hypotheses through 6 stakeholder interviews (pharmacists, maintenance staff) and mapped the anomaly-handling journey across three roles.</li>
+        <ul><li>Led user research in a three-person team for a <a href="cold-chain/" data-link="cold-chain">cold-chain SaaS platform</a> for hospitals and clinics; tested the product manager’s hypotheses through 6 stakeholder interviews (pharmacists, maintenance staff) and mapped the anomaly-handling journey across three roles.</li>
         <li>Proposed and designed anomaly alerts and step-by-step handling guides so staff could respond quickly to storage failures; delivered 60+ pages of handoff within the existing design system.</li>
         <li>Presented the design to global executives, including the vice president of the Service IoT division; the concept was then validated with customers by the Europe and Japan branches and scheduled for development.</li></ul></div></li>
       <li><div class="when">Mar to Jun 2022<small>Taipei, Taiwan</small></div><div><h3>User Interface Design Intern<span>Fontech</span></h3>
@@ -1928,7 +1945,7 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
     <h2>Thank You</h2>
     <p>I am happy to talk about PhD positions, research collaborations, or any of the projects here.</p>
     <p><a class="mail" href="mailto:jin.austin@gmail.com">jin.austin@gmail.com</a></p>
-    <p class="mute small"><a href="#cv">Curriculum vitae</a></p>
+    <p class="mute small"><a href="cv/" data-link="cv">Curriculum vitae</a></p>
   </section>
 </article>
 
@@ -2112,8 +2129,8 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
   </div></section>
 
   <footer class="wrap"><div class="p-next">
-    <a href="#cold-chain">Previous project <b>Cold Chain Management SaaS</b></a>
-    <a href="#home">Back to all work</a>
+    <a href="cold-chain/" data-link="cold-chain">Previous project <b>Cold Chain Management SaaS</b></a>
+    <a href="./" data-link="home">Back to all work</a>
   </div></footer>
 </article>
 
@@ -2125,11 +2142,32 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
 <script>
 (function(){
   var views=[].slice.call(document.querySelectorAll('[data-view]'));
+  var names=views.map(function(v){return v.dataset.view});
   var nav=document.getElementById('homeNav'), mid=document.getElementById('topMid'), count=document.getElementById('topCount');
   var spy=null, pending=null;
+  var root=document.documentElement.dataset.root||'';
+  var page=document.documentElement.dataset.page||'home';
+  // Opened from a local file (for example the downloaded zip): switch views in place with #name.
+  var local=location.protocol==='file:';
+
+  function hashName(){return decodeURIComponent((location.hash||'').slice(1))}
+  function pathFor(n){return root+(n==='home'?'':n+'/')}
+
+  // Old links such as /#muse-explorer now live at /muse-explorer/.
+  function legacy(){
+    var h=hashName();
+    if(!local&&names.indexOf(h)>-1&&h!==page){location.replace(pathFor(h));return true}
+    return false;
+  }
+
+  function current(){
+    var h=hashName();
+    if(local&&names.indexOf(h)>-1)return h;
+    return page;
+  }
 
   function show(){
-    var name=(location.hash||'').replace('#','');
+    var name=current();
     var v=views.filter(function(x){return x.dataset.view===name})[0]||views[0];
     views.forEach(function(x){x.hidden=x!==v});
     document.body.dataset.theme=v.dataset.theme||'light';
@@ -2164,10 +2202,13 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
     var g=e.target.closest('[data-goto]');
     if(g){
       var id=g.dataset.goto;
-      if(views[0].hidden){pending=id;location.hash='home'}
-      else{document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+      if(!views[0].hidden){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+      else if(local){pending=id;location.hash='home'}
+      else{location.href=pathFor('home')+'#'+id}
       return;
     }
+    var a=e.target.closest('a[data-link]');
+    if(a&&local&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();location.hash=a.dataset.link;return}
     var s=e.target.closest('[data-step]');
     if(s){var t=document.getElementById(s.dataset.step);if(t)t.scrollIntoView({behavior:'smooth'});return}
     var z=e.target.closest('.zoom');
@@ -2185,8 +2226,12 @@ body[data-accent="green"]{--h:#17766b;--kick:#3f988c;--title:#17766b;--card:#eaf
   });
 
   document.getElementById('lb').addEventListener('click',function(e){if(e.target===this)this.close()});
-  window.addEventListener('hashchange',show);
-  show();
+  window.addEventListener('hashchange',function(){if(local){show()}else{legacy()}});
+  if(!legacy()){
+    var h=hashName();
+    if(h&&names.indexOf(h)<0&&document.getElementById(h))pending=h;
+    show();
+  }
 })();
 </script>
 </body>
