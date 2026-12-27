@@ -90,25 +90,60 @@
     addEventListener('resize',at);at();
   });
 
-  // Enlarged figures
-  var lb=d.getElementById('lb'),im=d.getElementById('lbImg'),cap=d.getElementById('lbCap'),bodyEl=lb.querySelector('.lb-body'),size=lb.querySelector('[data-lb=size]');
-  function big(on,fx,fy){
-    bodyEl.classList.toggle('big',on);size.textContent=on?'Fit to screen':'Actual size';
-    if(on){bodyEl.scrollLeft=(bodyEl.scrollWidth-bodyEl.clientWidth)*(fx==null?0:fx);bodyEl.scrollTop=(bodyEl.scrollHeight-bodyEl.clientHeight)*(fy==null?0:fy)}
+  // Enlarged figures. A picture opens as large as the window allows. "Zoom in", or a click on the spot you want,
+  // always makes it clearly larger; pictures with nothing more to show do not offer it.
+  var lb=d.getElementById('lb'),im=d.getElementById('lbImg'),cap=d.getElementById('lbCap'),view=lb.querySelector('.lb-body'),size=lb.querySelector('[data-lb=size]');
+  var nw=1,nh=1,fit=1,full=1,big=false,grab=null,dragged=false;
+  function show(on,fx,fy,px,py){              // fx, fy: the spot in the picture; px, py: where it should sit in the view
+    big=on&&!size.hidden;var w=big?full:fit;
+    im.style.width=Math.round(w)+'px';im.style.height=Math.round(w*nh/nw)+'px';
+    view.classList.toggle('big',big);size.textContent=big?'Fit to screen':'Zoom in';
+    if(big)view.tabIndex=0;else view.removeAttribute('tabindex');
+    if(big){var h=w*nh/nw;view.scrollLeft=fx*w-px;view.scrollTop=fy*h-py}
   }
+  function measure(){
+    var aw=lb.clientWidth-28,ah=view.offsetHeight-14;
+    fit=Math.min(aw,ah*nw/nh,nw*1.5);           // a small picture may grow by half, more would only blur it
+    full=Math.min(Math.max(nw/nh>2.3?nw:Math.min(nw,fit*5),fit*2),nw*1.5);   // long maps go to full size, the rest stop at five times
+    size.hidden=full<fit*1.15;view.classList.toggle('still',size.hidden);
+  }
+  function press(){                              // from the button: start where reading starts
+    var r=nw/nh,vw=view.clientWidth,vh=view.clientHeight;
+    show(!big,r>2?0:.5,r<.8?0:.5,vw/2,vh/2);
+  }
+  im.addEventListener('load',function(){im.style.backgroundImage=''});
+  view.addEventListener('pointerdown',function(e){if(big&&e.pointerType==='mouse'&&e.button===0)grab={x:e.clientX,y:e.clientY,l:view.scrollLeft,t:view.scrollTop}});
+  addEventListener('pointermove',function(e){
+    if(!grab)return;var x=e.clientX-grab.x,y=e.clientY-grab.y;
+    if(!dragged&&Math.abs(x)+Math.abs(y)<5)return;
+    dragged=true;view.classList.add('drag');view.scrollLeft=grab.l-x;view.scrollTop=grab.t-y;
+  });
+  function drop(){grab=null;view.classList.remove('drag');if(dragged)setTimeout(function(){dragged=false},0)}
+  addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
+  addEventListener('resize',function(){
+    if(!lb.open)return;var on=big,fx=(view.scrollLeft+view.clientWidth/2)/im.offsetWidth,fy=(view.scrollTop+view.clientHeight/2)/im.offsetHeight;
+    measure();show(on,fx,fy,view.clientWidth/2,view.clientHeight/2);
+  });
   d.addEventListener('click',function(e){
+    if(dragged)return;                          // the end of a drag is not a click
     var z=e.target.closest('.zoom');
     if(z){
       var s=z.querySelector('img'),best=s.src,w=0;
       (s.srcset||'').split(',').forEach(function(c){var q=c.trim().split(/\s+/);if(q[1]&&parseInt(q[1],10)>w){w=parseInt(q[1],10);best=q[0]}});
-      im.src=z.dataset.full||best;im.alt=s.alt;
+      nw=+s.getAttribute('width');nh=+s.getAttribute('height');
+      im.style.backgroundImage=s.complete&&s.currentSrc?'url("'+s.currentSrc+'")':'';   // the picture you clicked stands in while the large one loads
+      im.src=best;im.alt=s.alt;if(im.complete)im.style.backgroundImage='';
       var f=z.closest('figure'),fc=f&&f.querySelector('figcaption');cap.textContent=fc?fc.textContent:'';cap.hidden=!fc;
-      big(false);lb.showModal();return;
+      lb.showModal();measure();show(false);return;
     }
-    if(e.target===im){var r=im.getBoundingClientRect();big(!bodyEl.classList.contains('big'),(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height);return}
+    if(e.target===im){
+      if(big)show(false);
+      else{var r=im.getBoundingClientRect(),v=view.getBoundingClientRect();show(true,(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height,e.clientX-v.left,e.clientY-v.top)}
+      return;
+    }
     var b=e.target.closest('[data-lb]');
-    if(b){if(b.dataset.lb==='close')lb.close();else big(!bodyEl.classList.contains('big'));return}
-    if(e.target===bodyEl||e.target===lb)lb.close();
+    if(b){if(b.dataset.lb==='close')lb.close();else press();return}
+    if(e.target===view||e.target===lb)lb.close();
   });
 
   root.classList.remove('top-hidden');

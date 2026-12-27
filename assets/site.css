@@ -317,8 +317,9 @@ figcaption::before{content:"\25B2";font-size:8px;margin-right:8px;position:relat
 .lb-bar button{min-height:44px;padding:0 18px;border:1px solid #56616a;border-radius:4px;font-size:15px}
 .lb-bar button:hover{border-color:#efe7de}
 .lb-body{overflow:auto;display:grid;overscroll-behavior:contain}
-.lb-body img{margin:auto;max-width:calc(100vw - 28px);max-height:calc(100dvh - 130px);width:auto;height:auto;cursor:zoom-in;background:#fff}
-.lb-body.big img{max-width:none;max-height:none;cursor:zoom-out}
+.lb-body img{margin:auto;max-width:none;cursor:zoom-in;background:#fff center/100% 100% no-repeat;-webkit-user-drag:none;-webkit-user-select:none;user-select:none}
+.lb-body.still img{cursor:default}
+.lb-body.big img{cursor:grab}.lb-body.drag img{cursor:grabbing}
 .lb p{padding:12px 18px 18px;font-size:14.5px;line-height:1.5;color:#c9c0b7;text-align:center}
 
 /* very thin type needs size: below about 44px it steps up to Avenir Light */
